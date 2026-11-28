@@ -42,6 +42,10 @@ input::placeholder{color:#9A8468}
 .mp-band:hover .mp-track{animation-play-state:paused}
 .mp-group{display:flex;align-items:center;gap:28px;padding-right:28px;flex-shrink:0}
 @media (prefers-reduced-motion: reduce){.mp-track{animation:none}}
+/* Zoom suave de fotos al pasar el mouse (solo con mouse; respeta reducir movimiento) */
+.mp-zoom-img{transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
+@media (hover:hover) and (pointer:fine){.mp-zoom-card:hover .mp-zoom-img{transform:scale(1.045)}}
+@media (prefers-reduced-motion: reduce){.mp-zoom-img{transition:none}.mp-zoom-card:hover .mp-zoom-img{transform:none}}
 /* Formularios: cierre en una fila en escritorio; botón a todo el ancho en mobile */
 .mp-formwrap{width:100%;max-width:520px}
 @media (max-width:600px){.mp-form button{flex:1 1 100%}}
@@ -142,15 +146,15 @@ input::placeholder{color:#9A8468}
 <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -0.01em; max-width: 760px">Uno del sur de Chile. Otro de la llanura húngara.</h2>
 <p style="margin: 0; font-size: 19px; max-width: 640px; color: #F3EADB">Los separan más de 12.000 kilómetros. Los une la misma costumbre: secar el ají, molerlo y ponerlo en casi todo.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<article style="background: #221B17; border-top: 6px solid #B98058; border-radius: 4px 4px 16px 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<img src="img/cuenco-merken.jpg" alt="Cuenco con merkén molido y ajíes cacho de cabra secos sobre mármol" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 8px">
+<article class="mp-zoom-card" style="background: #221B17; border-top: 6px solid #B98058; border-radius: 4px 4px 16px 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<div class="mp-zoom" style="overflow: hidden; border-radius: 8px"><img src="img/cuenco-merken.jpg" alt="Cuenco con merkén molido y ajíes cacho de cabra secos sobre mármol" class="mp-zoom-img" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 8px"></div>
 <div style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9A25A">Chile · La Araucanía</div>
 <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 40px; line-height: 1">Merkén</h3>
 <p style="margin: 0; font-size: 17px">Ají cacho de cabra secado y ahumado a leña, molido con semilla de cilantro y sal. Un condimento de origen mapuche: ahumado, tibio, con picor amable.</p>
 <div style="font-size: 14px; font-weight: 500; color: #D9A25A">Va con legumbres, papas, huevos y carnes a la parrilla.</div>
 </article>
-<article style="background: #221B17; border-top: 6px solid #E0553C; border-radius: 4px 4px 16px 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<img src="img/cuenco-paprika.jpg" alt="Cuenco con paprika molida y una ristra de pimientos secos sobre mármol" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 8px">
+<article class="mp-zoom-card" style="background: #221B17; border-top: 6px solid #E0553C; border-radius: 4px 4px 16px 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<div class="mp-zoom" style="overflow: hidden; border-radius: 8px"><img src="img/cuenco-paprika.jpg" alt="Cuenco con paprika molida y una ristra de pimientos secos sobre mármol" class="mp-zoom-img" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 8px"></div>
 <div style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9A25A">Hungría · Szeged y Kalocsa</div>
 <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 40px; line-height: 1">Paprika</h3>
 <p style="margin: 0; font-size: 17px">Pimiento rojo secado y molido fino, del dulce al picante. Es la base del gulash y del pollo a la paprika: color profundo, sabor frutado.</p>
@@ -166,18 +170,18 @@ input::placeholder{color:#9A8468}
 <p style="margin: 0; font-size: 19px; max-width: 640px">Así van a llegar a tu cocina.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 44px">
-<div style="border-top: 4px solid #C4321C; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
-<img src="img/card-lata.jpg" alt="Lata de paprika dulce Merkén &amp; Paprika" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 8px; margin-bottom: 8px">
+<div class="mp-zoom-card" style="border-top: 4px solid #C4321C; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<div class="mp-zoom" style="overflow: hidden; border-radius: 8px; margin-bottom: 8px"><img src="img/card-lata.jpg" alt="Lata de paprika dulce Merkén &amp; Paprika" class="mp-zoom-img" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 8px"></div>
 <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 26px">La lata</div>
 <div style="font-size: 16px">El condimento de todos los días, en una lata que se queda en la cocina.</div>
 </div>
-<div style="border-top: 4px solid #C4321C; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
-<img src="img/card-frasco.jpg" alt="Frasco de merkén de origen único Merkén &amp; Paprika" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 8px; margin-bottom: 8px">
+<div class="mp-zoom-card" style="border-top: 4px solid #C4321C; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<div class="mp-zoom" style="overflow: hidden; border-radius: 8px; margin-bottom: 8px"><img src="img/card-frasco.jpg" alt="Frasco de merkén de origen único Merkén &amp; Paprika" class="mp-zoom-img" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 8px"></div>
 <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 26px">El frasco</div>
 <div style="font-size: 16px">Ediciones chicas de origen único, con la zona en la etiqueta.</div>
 </div>
-<div style="border-top: 4px solid #C4321C; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
-<img src="img/card-caja.jpg" alt="Caja de regalo Chile–Hungría de Merkén &amp; Paprika con una lata y un frasco adelante" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 8px; margin-bottom: 8px">
+<div class="mp-zoom-card" style="border-top: 4px solid #C4321C; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<div class="mp-zoom" style="overflow: hidden; border-radius: 8px; margin-bottom: 8px"><img src="img/card-caja.jpg" alt="Caja de regalo Chile–Hungría de Merkén &amp; Paprika con una lata y un frasco adelante" class="mp-zoom-img" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 8px"></div>
 <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 26px">La caja Chile–Hungría</div>
 <div style="font-size: 16px">Chile y Hungría en una misma caja, lista para regalar.</div>
 </div>
