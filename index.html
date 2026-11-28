@@ -42,8 +42,11 @@ input::placeholder{color:#9A8468}
 .mp-band:hover .mp-track{animation-play-state:paused}
 .mp-group{display:flex;align-items:center;gap:28px;padding-right:28px;flex-shrink:0}
 @media (prefers-reduced-motion: reduce){.mp-track{animation:none}}
+/* Formularios: cierre en una fila en escritorio; botón a todo el ancho en mobile */
+.mp-formwrap{width:100%;max-width:520px}
+@media (max-width:600px){.mp-form button{flex:1 1 100%}}
 /* Barra fija: escritorio arriba, mobile abajo */
-.mp-sticky{position:fixed;left:0;right:0;z-index:50;background:rgba(10,8,8,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F3EADB;transition:transform .28s ease}
+.mp-sticky{font-family:'DM Sans',system-ui,sans-serif;position:fixed;left:0;right:0;z-index:50;background:rgba(10,8,8,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F3EADB;transition:transform .28s ease}
 .mp-sticky-top{top:0;border-bottom:1px solid rgba(243,234,219,.12);transform:translateY(-100%)}
 .mp-sticky-top.is-on{transform:translateY(0)}
 .mp-sticky-in{max-width:1200px;margin:0 auto;padding:0 32px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -56,7 +59,7 @@ input::placeholder{color:#9A8468}
 @media (max-width:600px){.mp-sticky-top{display:none}.mp-sticky-bottom{display:block}footer{padding-bottom:110px !important}}
 @media (prefers-reduced-motion: reduce){.mp-sticky{transition:none}}
 </style>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </head>
 <body>
 <div class="mp-sticky mp-sticky-top" inert><div class="mp-sticky-in"><a href="#top" class="mp-sticky-brand" aria-label="Merkén &amp; Paprika, volver arriba"><svg aria-hidden="true" viewBox="0 0 200 200" fill="none" style="width: 28px; height: 28px"><circle cx="100" cy="100" r="94" stroke="#F3EADB" stroke-width="8"></circle><path d="M142 52 C157 56 162 70 153 83 C133 114 98 142 52 156 C80 128 104 94 123 60 C127 52 135 49 142 52 Z" fill="#8E1F12"></path><path d="M148 56 C156 47 161 41 158 31" stroke="#F3EADB" stroke-width="10" stroke-linecap="round"></path><path d="M57 50 C80 58 124 100 152 158 C126 138 82 106 44 70 C41 59 47 49 57 50 Z" fill="#C4321C"></path><path d="M51 58 C43 49 39 42 43 32" stroke="#F3EADB" stroke-width="10" stroke-linecap="round"></path></svg><span>Merkén <span style="font-style: italic; color: #C4321C">&amp;</span> Paprika</span></a><a href="#email" class="mp-sticky-cta mp-go">Anotarme</a></div></div>
@@ -83,7 +86,7 @@ input::placeholder{color:#9A8468}
 
 <section id="hero" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: clamp(40px, 5.4vw, 74px); line-height: 0.98; letter-spacing: -0.02em">Chile y Hungría <span style="color: #E5492E">en la misma cocina.</span></h1>
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: clamp(40px, 4.6vw, 64px); line-height: 0.98; letter-spacing: -0.02em">Chile y Hungría<br><span style="color: #E5492E">en la misma cocina.</span></h1>
 <p style="margin: 0; font-size: 20px; max-width: 520px">Merkén ahumado del sur de Chile y paprika de la llanura húngara, envasados en Buenos Aires.</p>
 <p style="margin: 0; font-size: 17px; font-weight: 700; max-width: 520px">La primera tanda es chica. Anotate y comprá antes de que abra la tienda.</p>
 <div class="mp-formwrap">
@@ -120,7 +123,8 @@ input::placeholder{color:#9A8468}
 
 <section style="background: #C4321C; color: #F3EADB">
 <div style="max-width: 900px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(21px, 2.6vw, 30px); line-height: 1.3">En julio de 1949 mi abuelo Ferenc, húngaro de 34 años, zarpó de Nápoles en el Mercy, un barco de refugiados de la posguerra, y desembarcó en Valparaíso. Sus hermanas se quedaron en Budapest, y hoy sigo en contacto con esa parte de la familia. Yo nací en Santiago y vivo en Buenos Aires. El merkén es el sabor de mi país; la paprika, el de mis raíces. Esta marca los junta.</p>
+<p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(21px, 2.6vw, 30px); line-height: 1.3">En julio de 1949 mi abuelo Ferenc, húngaro de 34 años, zarpó de Nápoles en el <em>Mercy</em>, un barco de refugiados de la posguerra, y desembarcó en Valparaíso.</p>
+<p style="margin: 4px 0 0; font-size: 19px; line-height: 1.6; max-width: 640px; color: #F8E9E2">Sus hermanas se quedaron en Budapest, y hoy sigo en contacto con esa parte de la familia. Yo nací en Santiago y vivo en Buenos Aires. El merkén es el sabor de mi país; la paprika, el de mis raíces. Esta marca los junta.</p>
 <div style="font-size: 15px; font-weight: 700; color: #F3EADB">Manu, fundador de Merkén &amp; Paprika</div>
 <figure style="margin: 28px 0 0; display: flex; flex-direction: column; gap: 14px">
 <img src="img/doc-encabezado.jpg" alt="Encabezado de la nómina de la Organización Internacional de Refugiados: reasentamiento en Chile, emigrantes que parten del campo de Bagnoli en el S/S Mercy desde Nápoles, julio de 1949" style="width: min(96%, 620px); display: block; border-radius: 2px; box-shadow: 0 6px 18px rgba(0,0,0,0.28); transform: rotate(-1.4deg); margin-left: 6px">
@@ -170,19 +174,19 @@ input::placeholder{color:#9A8468}
 <div style="border-top: 4px solid #C4321C; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
 <img src="img/card-frasco.jpg" alt="Frasco de merkén de origen único Merkén &amp; Paprika" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 8px; margin-bottom: 8px">
 <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 26px">El frasco</div>
-<div style="font-size: 16px">Ediciones chicas de origen único, con zona y productor en la etiqueta.</div>
+<div style="font-size: 16px">Ediciones chicas de origen único, con la zona en la etiqueta.</div>
 </div>
 <div style="border-top: 4px solid #C4321C; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
 <img src="img/card-caja.jpg" alt="Caja de regalo Chile–Hungría de Merkén &amp; Paprika con una lata y un frasco adelante" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 8px; margin-bottom: 8px">
 <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 26px">La caja Chile–Hungría</div>
-<div style="font-size: 16px">Los dos países lado a lado, para regalar.</div>
+<div style="font-size: 16px">Chile y Hungría en una misma caja, lista para regalar.</div>
 </div>
 </div>
 </section>
 
 <section style="background: #0A0808; color: #F3EADB">
 <div style="max-width: 760px; margin: 0 auto; padding: 128px 32px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
-<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -0.01em">Guardate un lugar <span style="color: #E5492E">en la primera tanda.</span></h2>
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -0.01em">Guardate un lugar<br><span style="color: #E5492E">en la primera tanda.</span></h2>
 <p style="margin: 0; font-size: 18px; max-width: 520px">Dejá tu email y te avisamos antes que al resto.</p>
 <div class="mp-formwrap">
 <form class="mp-form" novalidate style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%; max-width: 520px; justify-content: center">
