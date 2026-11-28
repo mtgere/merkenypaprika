@@ -42,6 +42,7 @@ input::placeholder{color:#9A8468}
 .mp-band:hover .mp-track{animation-play-state:paused}
 .mp-group{display:flex;align-items:center;gap:28px;padding-right:28px;flex-shrink:0}
 @media (prefers-reduced-motion: reduce){.mp-track{animation:none}}
+.mp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Zoom suave de fotos al pasar el mouse (solo con mouse; respeta reducir movimiento) */
 .mp-zoom-img{transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
 @media (hover:hover) and (pointer:fine){.mp-zoom-card:hover .mp-zoom-img{transform:scale(1.045)}}
@@ -106,7 +107,7 @@ input::placeholder{color:#9A8468}
 <div class="mp-ok" hidden>
 <div role="status" style="max-width: 520px; box-sizing: border-box; padding: 18px 20px; color: #1B1512; background: #F6F3ED; border: 2px solid #F6F3ED; border-radius: 8px; display: flex; flex-direction: column; gap: 4px">
 <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 22px">¡Anotado!</div>
-<div style="font-size: 16px">Te escribimos antes de abrir.<!-- INSTAGRAM (reactivar cuando exista la cuenta): Mientras tanto, seguinos en <a href="https://www.instagram.com/merkenypaprika">Instagram</a>. --></div>
+<div style="font-size: 16px">Te escribimos antes de abrir.<!-- INSTAGRAM (reactivar cuando exista la cuenta): Mientras tanto, seguinos en <a href="https://www.instagram.com/merkenypaprika" target="_blank" rel="noopener">Instagram<span aria-hidden="true" style="font-weight: 400; margin-left: 2px">↗</span><span class="mp-sr"> (se abre en otra pestaña)</span></a>. --></div>
 </div>
 </div>
 <div style="font-size: 14px; color: #B9A58C">Usamos tu email solo para avisarte del lanzamiento.</div>
@@ -211,11 +212,11 @@ input::placeholder{color:#9A8468}
 <footer style="max-width: 1200px; margin: 0 auto; padding: 36px 32px 52px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
 <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 20px">Merkén <span style="font-style: italic; color: #C4321C">&amp;</span> Paprika</div>
 <div style="font-size: 15px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
-<!-- INSTAGRAM (reactivar cuando exista la cuenta): <a href="https://www.instagram.com/merkenypaprika" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700">Instagram @merkenypaprika</a> -->
+<!-- INSTAGRAM (reactivar cuando exista la cuenta): <a href="https://www.instagram.com/merkenypaprika" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700">Instagram @merkenypaprika<span aria-hidden="true" style="font-weight: 400; margin-left: 2px">↗</span><span class="mp-sr"> (se abre en otra pestaña)</span></a> -->
 <a href="mailto:hola@merkenypaprika.com" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700">hola@merkenypaprika.com</a>
 <span style="color: #6E5A45">Buenos Aires</span>
 </div>
-<div style="flex-basis: 100%; border-top: 1px solid #D9CFC2; padding-top: 12px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 14px; color: #6E5A45"><span>© 2026 <a href="https://manueltorresgere.com/" style="color: #2A1B14; font-weight: 700">Manuel Torres Gere</a> · Textos y diseño</span><a href="#top" aria-label="Volver arriba" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; color: #2A1B14; font-weight: 700; text-decoration: none">Volver arriba <span aria-hidden="true" style="font-size: 18px">↑</span></a></div>
+<div style="flex-basis: 100%; border-top: 1px solid #D9CFC2; padding-top: 12px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 14px; color: #6E5A45"><span>© 2026 <a href="https://manueltorresgere.com/" target="_blank" rel="noopener" style="color: #2A1B14; font-weight: 700">Manuel Torres Gere<span aria-hidden="true" style="font-weight: 400; margin-left: 2px">↗</span><span class="mp-sr"> (se abre en otra pestaña)</span></a> · Textos y diseño</span><a href="#top" aria-label="Volver arriba" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; color: #2A1B14; font-weight: 700; text-decoration: none">Volver arriba <span aria-hidden="true" style="font-size: 18px">↑</span></a></div>
 </footer>
 
 </div>
