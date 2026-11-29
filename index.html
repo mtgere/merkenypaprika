@@ -55,6 +55,7 @@ input::placeholder{color:#9A8468}
 /* Formularios: cierre en una fila en escritorio; botón a todo el ancho en mobile */
 .mp-formwrap{width:100%;max-width:520px}
 @media (max-width:600px){.mp-form button{flex:1 1 100%}}
+.mp-recetas{transition:background .2s,color .2s}.mp-recetas:hover{background:#F3EADB !important;color:#14100E !important}
 /* Barra fija: escritorio arriba, mobile abajo */
 .mp-sticky{font-family:'DM Sans',system-ui,sans-serif;position:fixed;left:0;right:0;z-index:50;background:rgba(10,8,8,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F3EADB;transition:transform .28s ease}
 .mp-sticky-top{top:0;border-bottom:1px solid rgba(243,234,219,.12);transform:translateY(-100%)}
@@ -166,6 +167,10 @@ input::placeholder{color:#9A8468}
 <p style="margin: 0; font-size: 17px">Pimiento rojo secado y molido fino, del dulce al picante. Es la base del gulash y del pollo a la paprika: color profundo, sabor frutado.</p>
 <div style="font-size: 14px; font-weight: 500; color: #D9A25A">Va con guisos, pollo, salsas y quesos untables.</div>
 </article>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px">
+<a href="recetario-merken-y-paprika.pdf" target="_blank" rel="noopener" class="mp-recetas" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 26px; font-size: 16px; font-weight: 700; color: #F3EADB; text-decoration: none; border: 2px solid #F3EADB; border-radius: 8px">Ver recetas<span aria-hidden="true">↗</span><span class="mp-sr"> (PDF, se abre en otra pestaña)</span></a>
+<span style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9A25A">6 recetas · PDF · 3,8 MB</span>
 </div>
 </div>
 </section>
