@@ -55,6 +55,7 @@ input::placeholder{color:#9A8468}
 /* Formularios: cierre en una fila en escritorio; botón a todo el ancho en mobile */
 .mp-formwrap{width:100%;max-width:520px}
 @media (max-width:600px){.mp-form button{flex:1 1 100%}}
+.mp-origen{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}@media (max-width:760px){.mp-origen{grid-template-columns:1fr;gap:36px}.mp-retrato{max-width:280px;margin-left:6px !important}}
 .mp-recetas{transition:background .2s,color .2s}.mp-recetas:hover{background:#F3EADB !important;color:#14100E !important}
 /* Barra fija: escritorio arriba, mobile abajo */
 .mp-sticky{font-family:'DM Sans',system-ui,sans-serif;position:fixed;left:0;right:0;z-index:50;background:rgba(10,8,8,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F3EADB;transition:transform .28s ease}
@@ -133,17 +134,25 @@ input::placeholder{color:#9A8468}
 </div>
 
 <section style="background: #C4321C; color: #F3EADB">
-<div style="max-width: 900px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="max-width: 1100px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 16px">
+<div class="mp-origen">
+<div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(21px, 2.6vw, 30px); line-height: 1.3">En julio de 1949 mi abuelo Ferenc, húngaro de 34 años, zarpó de Nápoles en el <em>Mercy</em>, un barco de refugiados de la posguerra, y desembarcó en Valparaíso.</p>
 <p style="margin: 4px 0 0; font-size: 19px; line-height: 1.6; max-width: 640px; color: #F8E9E2">Sus hermanas se quedaron en Budapest, y hoy sigo en contacto con esa parte de la familia. Yo nací en Santiago y vivo en Buenos Aires. El merkén es el sabor de mi país; la paprika, el de mis raíces. Esta marca los junta.</p>
 <div style="font-size: 15px; font-weight: 700; color: #F3EADB">Manu, fundador de Merkén &amp; Paprika</div>
+</div>
+<figure class="mp-retrato" style="margin: 0">
+<img src="img/ferenc-maria-1918.webp" width="600" height="801" loading="lazy" alt="Fotografía antigua: un niño pequeño con gorro y suéter blancos, de pie junto a su madre, vestida de oscuro" style="width: 100%; height: auto; display: block; transform: rotate(1.6deg); filter: drop-shadow(0 8px 18px rgba(0,0,0,0.32))">
+<figcaption style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; line-height: 1.45; color: #F3EADB; margin-top: 16px">Ferenc con su madre, Mária Muszil, hacia 1918 (restaurada con IA).</figcaption>
+</figure>
+</div>
 <figure style="margin: 28px 0 0; display: flex; flex-direction: column; gap: 14px">
 <img src="img/doc-encabezado.jpg" alt="Encabezado de la nómina de la Organización Internacional de Refugiados: reasentamiento en Chile, emigrantes que parten del campo de Bagnoli en el S/S Mercy desde Nápoles, julio de 1949" style="width: min(96%, 620px); display: block; border-radius: 2px; box-shadow: 0 6px 18px rgba(0,0,0,0.28); transform: rotate(-1.4deg); margin-left: 6px">
 <picture style="display: block">
 <source media="(max-width: 600px)" srcset="img/doc-fila-movil.jpg">
 <img src="img/doc-fila.jpg" alt="Renglón de la nómina: Gere, Ferenc, húngaro, nacido el 17 de abril de 1915, 34 años, Dunaharaszti, Hungría" style="width: 96%; height: auto; display: block; border-radius: 2px; box-shadow: 0 6px 18px rgba(0,0,0,0.28); transform: rotate(0.7deg); margin-left: 2%">
 </picture>
-<figcaption style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; color: #F3EADB; margin-top: 6px">Nómina de la Organización Internacional de Refugiados. Nápoles, julio de 1949.</figcaption>
+<figcaption style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; color: #F3EADB; margin-top: 6px">Nómina de la Organización Internacional de Refugiados. Nápoles, julio de 1949. <a href="https://collections.arolsen-archives.org/de/document/81764144" target="_blank" rel="noopener" style="color: #F3EADB">Arolsen Archives<span aria-hidden="true">↗</span><span class="mp-sr"> (se abre en otra pestaña)</span></a></figcaption>
 </figure>
 </div>
 </section>
