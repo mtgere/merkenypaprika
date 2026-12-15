@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Merkén &amp; Paprika · Chile y Hungría en la misma cocina</title>
-<meta name="description" content="Merkén ahumado del sur de Chile y paprika de la llanura húngara, envasados en Buenos Aires. Anotate para comprar la primera tanda antes de que abra la tienda.">
+<title>Merkén &amp; Paprika · Merkén chileno y paprika húngara, envasados en Buenos Aires</title>
+<meta name="description" content="Merkén ahumado de La Araucanía y paprika de Szeged y Kalocsa, en una marca nacida de una historia familiar entre Chile y Hungría. Recetario gratis y lista para la primera tanda.">
 <meta name="author" content="Manuel Torres Gere">
 <meta name="theme-color" content="#0A0808">
 <link rel="canonical" href="https://merkenypaprika.com/">
@@ -12,8 +12,8 @@
 <meta property="og:url" content="https://merkenypaprika.com/">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Merkén &amp; Paprika">
-<meta property="og:title" content="Merkén &amp; Paprika · Chile y Hungría en la misma cocina">
-<meta property="og:description" content="Merkén ahumado y paprika húngara, envasados en Buenos Aires. La primera tanda es chica: anotate.">
+<meta property="og:title" content="Merkén &amp; Paprika · Merkén chileno y paprika húngara, envasados en Buenos Aires">
+<meta property="og:description" content="Merkén ahumado de La Araucanía y paprika de Szeged y Kalocsa, en una marca nacida de una historia familiar entre Chile y Hungría. Recetario gratis y lista para la primera tanda.">
 <meta property="og:image" content="https://merkenypaprika.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Merkén & Paprika","url":"https://merkenypaprika.com/","logo":"https://merkenypaprika.com/favicon.svg","email":"hola@merkenypaprika.com"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://merkenypaprika.com/#marca", "name": "Merkén & Paprika", "alternateName": ["Merkén y Paprika", "Merken y Paprika", "Merken & Paprika"], "url": "https://merkenypaprika.com/", "logo": "https://merkenypaprika.com/favicon.svg", "email": "hola@merkenypaprika.com", "description": "Marca de condimentos que reúne merkén ahumado del sur de Chile y paprika de la llanura húngara, envasados en Buenos Aires. Nace de la historia de Ferenc Gere, que llegó de Hungría a Chile en 1949.", "founder": {"@type": "Person", "name": "Manuel Torres Gere", "url": "https://manueltorresgere.com/"}, "foundingLocation": {"@type": "Place", "name": "Buenos Aires, Argentina"}, "areaServed": "AR", "knowsAbout": ["merkén", "paprika húngara", "cocina chilena", "cocina húngara"]}, {"@type": "WebSite", "@id": "https://merkenypaprika.com/#sitio", "name": "Merkén & Paprika", "url": "https://merkenypaprika.com/", "inLanguage": "es-AR", "publisher": {"@id": "https://merkenypaprika.com/#marca"}, "hasPart": {"@type": "WebPage", "name": "Recetario Merkén & Paprika", "url": "https://merkenypaprika.com/recetario/"}}]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,900;1,600;1,900&display=swap">
 <style>
 body{margin:0;background:#F3E7D6}
@@ -57,6 +57,7 @@ input::placeholder{color:#A89C8E}
 @media (max-width:600px){.mp-form button{flex:1 1 100%}}
 .mp-origen{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}@media (max-width:760px){.mp-origen{grid-template-columns:1fr;gap:36px}.mp-retrato{max-width:240px}}
 .mp-cierre{max-width:1100px;margin:0 auto;padding:128px 32px;display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:72px;align-items:center}.mp-cierre-txt{display:flex;flex-direction:column;gap:20px;align-items:flex-start;text-align:left}.mp-cierre-txt .mp-form{justify-content:flex-start !important}.mp-cierre-img{width:100%;height:auto;display:block;border-radius:8px}@media (max-width:760px){.mp-cierre{grid-template-columns:1fr;gap:40px;padding:96px 24px;justify-items:stretch}.mp-cierre-img{order:-1;max-width:none}.mp-cierre-txt{align-items:center;text-align:center;width:100%}.mp-cierre-txt .mp-form{justify-content:center !important}}
+.mp-card-link:hover{color:#E5492E !important}
 .mp-recetas{transition:background .2s,color .2s}.mp-recetas:hover{background:#F3EADB !important;color:#14100E !important}
 /* Barra fija: escritorio arriba, mobile abajo */
 .mp-sticky{font-family:'DM Sans',system-ui,sans-serif;position:fixed;left:0;right:0;z-index:50;background:rgba(10,8,8,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F3EADB;transition:transform .28s ease}
@@ -144,7 +145,7 @@ input::placeholder{color:#A89C8E}
 <div style="font-size: 15px; font-weight: 700; color: #F3EADB">Manu, fundador de Merkén &amp; Paprika</div>
 </div>
 <figure class="mp-retrato" style="margin: 0">
-<img src="img/ferenc-maria-1918.webp" width="600" height="801" loading="lazy" alt="Fotografía antigua: un niño pequeño con gorro y suéter blancos, de pie junto a su madre, vestida de oscuro" style="width: 100%; height: auto; display: block; transform: rotate(1.6deg); filter: drop-shadow(0 8px 18px rgba(0,0,0,0.32))">
+<img src="img/ferenc-maria-1918.webp" width="600" height="801" loading="lazy" alt="Fotografía de 1918: Ferenc Gere de niño junto a su madre, Mária Muszil, en Dunaharaszti, Hungría" style="width: 100%; height: auto; display: block; transform: rotate(1.6deg); filter: drop-shadow(0 8px 18px rgba(0,0,0,0.32))">
 <figcaption style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; line-height: 1.45; color: #F3EADB; margin-top: 16px">Ferenc con su madre, Mária Muszil, en Dunaharaszti, Hungría, hacia 1918.</figcaption>
 </figure>
 </div>
@@ -159,29 +160,31 @@ input::placeholder{color:#A89C8E}
 </div>
 </section>
 
-<section style="background: #14100E; color: #F3EADB">
+<section id="origen" style="background: #14100E; color: #F3EADB">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
 <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -0.01em; max-width: 760px">Uno del sur de Chile. Otro de la llanura húngara.</h2>
 <p style="margin: 0; font-size: 19px; max-width: 640px; color: #F3EADB">Los separan más de 12.000 kilómetros. Los une la misma costumbre: secar el ají, molerlo y ponerlo en casi todo.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
 <article class="mp-zoom-card" style="background: #221B17; border-top: 6px solid #B98058; border-radius: 4px 4px 16px 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<div class="mp-zoom" style="overflow: hidden; border-radius: 8px"><img src="img/origen-merken.webp" width="1050" height="700" loading="lazy" alt="Ilustración: ajíes cacho de cabra secándose al sol frente a un volcán nevado del sur de Chile" class="mp-zoom-img" style="width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 8px"></div>
+<div class="mp-zoom" style="overflow: hidden; border-radius: 8px"><img src="img/origen-merken.webp" width="1050" height="700" loading="lazy" alt="Ilustración: ajíes cacho de cabra secándose para hacer merkén, frente a un volcán nevado de La Araucanía, Chile" class="mp-zoom-img" style="width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 8px"></div>
 <div style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9A25A">Chile · La Araucanía</div>
 <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 40px; line-height: 1">Merkén</h3>
 <p style="margin: 0; font-size: 17px">Ají cacho de cabra secado y ahumado a leña, molido con semilla de cilantro y sal. Un condimento de origen mapuche, tibio y de picor amable.</p>
 <div style="font-size: 14px; font-weight: 500; color: #D9A25A">Va con legumbres, papas, huevos y carnes a la parrilla.</div>
+<a href="/recetario/#merken" class="mp-card-link" style="font-size: 15px; font-weight: 700; color: #F3EADB; display: inline-flex; align-items: center; min-height: 44px; margin-top: auto">Ver sus recetas<span aria-hidden="true" style="margin-left: 6px">→</span><span class="mp-sr"> con merkén</span></a>
 </article>
 <article class="mp-zoom-card" style="background: #221B17; border-top: 6px solid #E5492E; border-radius: 4px 4px 16px 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<div class="mp-zoom" style="overflow: hidden; border-radius: 8px"><img src="img/origen-paprika.webp" width="1050" height="700" loading="lazy" alt="Ilustración: casa blanca de la llanura húngara con ristras de paprika en el corredor y un pozo de balancín" class="mp-zoom-img" style="width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 8px"></div>
+<div class="mp-zoom" style="overflow: hidden; border-radius: 8px"><img src="img/origen-paprika.webp" width="1050" height="700" loading="lazy" alt="Ilustración: casa blanca de la llanura húngara, cerca de Kalocsa, con ristras de paprika secándose en el corredor" class="mp-zoom-img" style="width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 8px"></div>
 <div style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9A25A">Hungría · Szeged y Kalocsa</div>
 <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 40px; line-height: 1">Paprika</h3>
 <p style="margin: 0; font-size: 17px">Pimiento rojo secado y molido fino, del dulce al picante. Es la base del gulyás y del pollo a la paprika: color profundo, sabor frutado.</p>
 <div style="font-size: 14px; font-weight: 500; color: #D9A25A">Va con guisos, pollo, salsas y quesos untables.</div>
+<a href="/recetario/#paprika" class="mp-card-link" style="font-size: 15px; font-weight: 700; color: #F3EADB; display: inline-flex; align-items: center; min-height: 44px; margin-top: auto">Ver sus recetas<span aria-hidden="true" style="margin-left: 6px">→</span><span class="mp-sr"> con paprika</span></a>
 </article>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px">
-<a href="recetario-merken-y-paprika.pdf" target="_blank" rel="noopener" class="mp-recetas" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 26px; font-size: 16px; font-weight: 700; color: #F3EADB; text-decoration: none; border: 2px solid #F3EADB; border-radius: 8px">Ver recetas<span aria-hidden="true">↗</span><span class="mp-sr"> (PDF, se abre en otra pestaña)</span></a>
-<span style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9A25A">Seis recetas ilustradas · PDF</span>
+<a href="/recetario/" class="mp-recetas" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 26px; font-size: 16px; font-weight: 700; color: #F3EADB; text-decoration: none; border: 2px solid #F3EADB; border-radius: 8px">Ver recetas<span aria-hidden="true">→</span></a>
+<span style="font-family: 'Courier Prime', 'Courier New', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9A25A">Seis recetas ilustradas · También en PDF</span>
 </div>
 </div>
 </section>
@@ -229,7 +232,7 @@ input::placeholder{color:#A89C8E}
 <div role="status" style="font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 24px">¡Anotado! Te escribimos antes de abrir.</div>
 </div>
 </div>
-<img class="mp-cierre-img" src="img/ilus-mesa.webp" width="800" height="625" loading="lazy" alt="Ilustración: amigos alrededor de una mesa se pasan pebre, papas al horno, provoleta, gulyás, pollo a la paprika y körözött">
+<img class="mp-cierre-img" src="img/ilus-mesa.webp" width="800" height="625" loading="lazy" alt="Ilustración: amigos comparten pebre con merkén, gulyás y pollo a la paprika, platos del recetario chileno-húngaro">
 </div>
 </section>
 
