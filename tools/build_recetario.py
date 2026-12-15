@@ -73,6 +73,9 @@ def schema():
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
 def receta(r):
+    i = RECETAS.index(r)
+    nxt = RECETAS[i+1] if i+1 < len(RECETAS) else None
+    sigue = f'<a class="sigue-link" href="#{nxt["id"]}">Sigue: {E(nxt["title"])} <span aria-hidden="true">↓</span></a>' if nxt else ''
     ing = "".join(f"<li>{E(i)}</li>" for i in r["ing"])
     pasos = "".join(f"<li>{E(p)}</li>" for p in r["pasos"])
     return f'''<article class="rec" id="{r['id']}">
@@ -89,7 +92,7 @@ def receta(r):
 <div><h4>Preparación</h4>
 <ol>{pasos}</ol></div>
 </div>
-<a class="back" href="#indice"><span aria-hidden="true">↑</span> Volver al índice</a>
+<div class="rec-nav"><a class="back" href="#indice" data-from="{r['id']}"><span aria-hidden="true">↑</span> Volver al índice</a>{sigue}</div>
 </div>
 </article>'''
 
@@ -97,11 +100,21 @@ def grupo(g):
     return "\n".join(receta(r) for r in RECETAS if r["grupo"] == g)
 
 def card(r):
-    origen = "Chile" if r["grupo"] == "merken" else "Hungría"
-    return (f'<li><a href="#{r["id"]}"><img src="../img/recetas/{r["img"]}.webp" width="800" height="1000" alt="">'
-            f'<span class="k-tag">{origen} · {"Merkén" if r["grupo"]=="merken" else "Paprika"}</span>'
-            f'<span class="k-t">{E(r["title"])}</span><span class="k-m">{E(r["tiempo"])}</span></a></li>')
-cards = "".join(card(r) for r in RECETAS)
+    n = RECETAS.index(r) + 1
+    return (f'<li><a class="rk" href="#{r["id"]}" data-id="{r["id"]}"><span class="rk-fig"><img src="../img/recetas/{r["img"]}.webp" width="800" height="1000" alt="">'
+            f'<span class="pill pill-visto" hidden>Recién vista</span><span class="pill pill-sigue" hidden>Sigue →</span></span>'
+            f'<span class="k-tag">Receta {n:02d}</span><span class="k-t">{E(r["title"])}</span>'
+            f'<span class="k-m">{E(r["tiempo"])}<span class="k-v" hidden> · ✓ Vista</span></span></a></li>')
+ORIGEN = {
+    "merken": ("origen-merken", "Con merkén", "Del sur de Chile", "Ahumado a leña, tibio y con picor amable."),
+    "paprika": ("origen-paprika", "Con paprika", "De Hungría", "Dulce, frutada y de color profundo."),
+}
+def bloque(g):
+    img, tag, tit, sub = ORIGEN[g]
+    tile = (f'<li class="tile tile-{g}"><a href="#{g}"><img src="../img/{img}.webp" width="1050" height="700" alt="">'
+            f'<span class="t-tag">{tag}</span><span class="t-t">{tit}</span><span class="t-s">{sub}</span></a></li>')
+    return f'<ul class="bloque" aria-label="{tag}">' + tile + "".join(card(r) for r in RECETAS if r["grupo"] == g) + '</ul>'
+cards = bloque("merken") + bloque("paprika")
 
 LOGO = '''<svg aria-hidden="true" viewBox="0 0 200 200" fill="none" style="width:40px;height:40px"><circle cx="100" cy="100" r="94" stroke="#F3EADB" stroke-width="6"></circle><path d="M142 52 C157 56 162 70 153 83 C133 114 98 142 52 156 C80 128 104 94 123 60 C127 52 135 49 142 52 Z" fill="#8E1F12"></path><path d="M148 56 C156 47 161 41 158 31" stroke="#F3EADB" stroke-width="8" stroke-linecap="round"></path><path d="M57 50 C80 58 124 100 152 158 C126 138 82 106 44 70 C41 59 47 49 57 50 Z" fill="#C4321C"></path><path d="M51 58 C43 49 39 42 43 32" stroke="#F3EADB" stroke-width="8" stroke-linecap="round"></path></svg>'''
 
@@ -156,14 +169,34 @@ h1 span{{color:#E5492E}}
 .hero img{{width:100%;height:auto;border-radius:8px;display:block}}
 .indice{{max-width:1200px;margin:0 auto;padding:64px 32px 0;scroll-margin-top:8px}}
 .indice h2{{margin:8px 0 24px;font:900 clamp(28px,3.6vw,42px)/1.08 'Fraunces',Georgia,serif}}
-.indice ul{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.indice h2{{margin-bottom:6px}}
+.i-sub{{margin:0 0 28px;font-size:19px}}
+.bloque{{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
 .indice a{{display:block;text-decoration:none;border-radius:10px}}
-.indice img{{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;margin-bottom:12px;transition:transform .25s ease}}
-.indice a:hover img{{transform:translateY(-4px)}}
+.rk-fig{{position:relative;display:block;margin-bottom:12px}}
+.rk-fig img{{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;transition:transform .25s ease}}
+.rk:hover .rk-fig img{{transform:translateY(-4px)}}
+.rk-fig::after{{content:"";position:absolute;inset:-14px;border:3px solid #C4321C;border-radius:14px;opacity:0;pointer-events:none;transition:inset .3s ease-out,opacity .3s ease-out}}
+.rk.visto .rk-fig::after{{inset:-6px;opacity:1}}
+.pill{{position:absolute;top:10px;left:10px;font:700 12px/1 'Courier Prime','Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;color:#F3EADB;opacity:0;transform:translateY(8px);transition:opacity .2s ease-out,transform .2s ease-out}}
+.pill-visto{{background:#C4321C;transform:none;transition:opacity .4s ease}}
+.pill-sigue{{background:#1A1412}}
+.pill.on{{opacity:1;transform:none}}
 .k-tag{{display:block;font:700 13px/1.3 'Courier Prime','Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#C4321C}}
-.k-t{{display:block;margin:4px 0 2px;font:900 24px/1.15 'Fraunces',Georgia,serif}}
-.indice a:hover .k-t{{color:#C4321C}}
+.k-t{{display:block;margin:4px 0 2px;font:900 22px/1.15 'Fraunces',Georgia,serif}}
+.rk:hover .k-t{{color:#C4321C}}
 .k-m{{display:block;font-size:15px;color:#6E5A45}}
+.k-v{{color:#C4321C;font-weight:700}}
+.tile a{{height:100%;border-radius:8px;overflow:hidden;padding-bottom:20px}}
+.tile img{{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:16px}}
+.tile-merken a{{background:#D9A25A;color:#1A1412}}.tile-paprika a{{background:#C4321C;color:#F3EADB}}
+.t-tag{{display:block;padding:0 16px;font:700 13px/1.3 'Courier Prime','Courier New',monospace;letter-spacing:.08em;text-transform:uppercase}}
+.t-t{{display:block;padding:4px 16px 6px;font:900 26px/1.08 'Fraunces',Georgia,serif}}
+.t-s{{display:block;padding:0 16px;font-size:15px;line-height:1.4}}
+.rec-nav{{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:20px}}
+.rec-nav .back{{margin-top:0}}
+.sigue-link{{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;color:#1A1412}}
+.sigue-link:hover{{color:#C4321C}}
 .reglas{{max-width:1200px;margin:0 auto;padding:48px 32px 8px}}
 .reglas h2{{margin:8px 0 24px;font:900 clamp(26px,3.4vw,38px)/1.1 'Fraunces',Georgia,serif;max-width:760px}}
 .reglas .g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}}
@@ -205,9 +238,10 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 @media (max-width:1000px){{.cols{{grid-template-columns:1fr;gap:0}}}}
 @media (max-width:820px){{.hero{{grid-template-columns:1fr;gap:32px;padding:32px 20px 56px}}.hero img{{max-width:420px}}.rec{{grid-template-columns:1fr;gap:20px}}.rec img{{position:static;max-width:420px}}.bar,.indice,.reglas,.parte,.pdf,footer{{padding-left:20px;padding-right:20px}}
 .bar{{flex-wrap:nowrap;padding-top:16px;padding-bottom:16px}}.brand{{font-size:20px;gap:10px}}.brand svg{{width:32px!important;height:32px!important}}.bar .btn{{min-height:44px;padding:0 16px;font-size:15px}}
-.indice{{padding-right:0}}.indice ul{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 20px 8px 0;scrollbar-width:none}}.indice ul::-webkit-scrollbar{{display:none}}.indice li{{flex:0 0 62%;scroll-snap-align:start}}
+.bloque{{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-bottom:24px}}.k-t{{font-size:18px;line-height:1.17}}.k-m{{font-size:14px}}.t-t{{font-size:22px;padding:4px 14px 6px}}.t-tag,.t-s{{padding:0 14px}}.t-s{{font-size:14px}}.pill{{top:8px;left:8px;font-size:11px;padding:7px 10px}}
 .p-head{{grid-template-columns:1fr;gap:24px}}.pdf-box{{grid-template-columns:1fr;padding:28px;gap:28px}}.pdf-box img{{max-width:150px}}}}
-@media (prefers-reduced-motion:reduce){{.indice img{{transition:none}}}}
+@media (max-width:1000px) and (min-width:821px){{.bloque{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+@media (prefers-reduced-motion:reduce){{.rk-fig img,.rk-fig::after,.pill{{transition:none!important}}.rk:hover .rk-fig img{{transform:none}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
 </style>
 </head>
@@ -231,7 +265,8 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 <nav class="indice" id="indice" aria-labelledby="h-indice">
 <p class="tag">Índice</p>
 <h2 id="h-indice">Elegí por dónde empezar</h2>
-<ul>{cards}</ul>
+<p class="i-sub">Tres recetas con merkén de Chile y tres con paprika de Hungría.</p>
+{cards}
 </nav>
 
 <section class="reglas" aria-labelledby="reglas">
@@ -275,6 +310,49 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 <span>¿Cocinaste alguna? Contanos cómo te salió: <a href="mailto:hola@merkenypaprika.com">hola@merkenypaprika.com</a></span>
 <span>© 2026 <a href="https://manueltorresgere.com/" target="_blank" rel="noopener">Manuel Torres Gere<span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a> · Textos y diseño</span>
 </footer>
+<script>
+(function(){{
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY = 'mp-vistas', vistas = [];
+  try {{ vistas = JSON.parse(sessionStorage.getItem(KEY) || '[]'); }} catch(e) {{}}
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.rk'));
+  function card(id){{ return document.querySelector('.rk[data-id="' + id + '"]'); }}
+  function marcarVista(c){{ var v = c.querySelector('.k-v'); if (v) v.hidden = false; }}
+  vistas.forEach(function(id){{ var c = card(id); if (c) marcarVista(c); }});
+  function guardar(id){{ if (vistas.indexOf(id) < 0) vistas.push(id); try {{ sessionStorage.setItem(KEY, JSON.stringify(vistas)); }} catch(e) {{}} }}
+  function onScrollEnd(fn){{
+    if (reduce) {{ fn(); return; }}
+    var done = false, t;
+    function go(){{ if (done) return; done = true; window.removeEventListener('scrollend', go); clearTimeout(t); fn(); }}
+    if ('onscrollend' in window) window.addEventListener('scrollend', go, {{once: true}});
+    t = setTimeout(go, 900);
+  }}
+  function limpiar(){{
+    cards.forEach(function(c){{ c.classList.remove('visto'); c.querySelectorAll('.pill').forEach(function(p){{ p.classList.remove('on'); p.hidden = true; }}); }});
+  }}
+  function mostrar(p, delay){{ p.hidden = false; setTimeout(function(){{ p.classList.add('on'); }}, reduce ? 0 : delay); }}
+  document.querySelectorAll('.back[data-from]').forEach(function(a){{
+    a.addEventListener('click', function(ev){{
+      var id = a.getAttribute('data-from'), c = card(id);
+      if (!c) return;
+      ev.preventDefault();
+      limpiar(); guardar(id);
+      var i = cards.indexOf(c), next = cards[i + 1];
+      var top = c.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.28;
+      window.scrollTo({{top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth'}});
+      history.replaceState(null, '', '#indice');
+      onScrollEnd(function(){{
+        c.classList.add('visto');
+        var pv = c.querySelector('.pill-visto'); mostrar(pv, 0);
+        if (next) mostrar(next.querySelector('.pill-sigue'), 150);
+        setTimeout(function(){{ pv.classList.remove('on'); marcarVista(c); setTimeout(function(){{ pv.hidden = true; }}, reduce ? 0 : 400); }}, 2000);
+        c.focus({{preventScroll: true}});
+      }});
+    }});
+  }});
+  cards.forEach(function(c){{ c.addEventListener('click', limpiar); }});
+}})();
+</script>
 </body>
 </html>
 '''
