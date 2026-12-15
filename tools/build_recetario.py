@@ -83,17 +83,25 @@ def receta(r):
 <p class="intro">{E(r['intro'])}</p>
 <p class="meta">{E(r['tiempo'])} · {r['porciones']} porciones</p>
 <div class="truco"><p class="tag">El truco</p><p>{E(r['truco'])}</p></div>
-<h4>Ingredientes</h4>
-<ul>{ing}</ul>
-<h4>Preparación</h4>
-<ol>{pasos}</ol>
+<div class="cols">
+<div><h4>Ingredientes</h4>
+<ul>{ing}</ul></div>
+<div><h4>Preparación</h4>
+<ol>{pasos}</ol></div>
+</div>
+<a class="back" href="#indice"><span aria-hidden="true">↑</span> Volver al índice</a>
 </div>
 </article>'''
 
 def grupo(g):
     return "\n".join(receta(r) for r in RECETAS if r["grupo"] == g)
 
-chips = "".join(f'<a href="#{r["id"]}">{E(r["title"])}</a>' for r in RECETAS)
+def card(r):
+    origen = "Chile" if r["grupo"] == "merken" else "Hungría"
+    return (f'<li><a href="#{r["id"]}"><img src="../img/recetas/{r["img"]}.webp" width="800" height="1000" alt="">'
+            f'<span class="k-tag">{origen} · {"Merkén" if r["grupo"]=="merken" else "Paprika"}</span>'
+            f'<span class="k-t">{E(r["title"])}</span><span class="k-m">{E(r["tiempo"])}</span></a></li>')
+cards = "".join(card(r) for r in RECETAS)
 
 LOGO = '''<svg aria-hidden="true" viewBox="0 0 200 200" fill="none" style="width:40px;height:40px"><circle cx="100" cy="100" r="94" stroke="#F3EADB" stroke-width="6"></circle><path d="M142 52 C157 56 162 70 153 83 C133 114 98 142 52 156 C80 128 104 94 123 60 C127 52 135 49 142 52 Z" fill="#8E1F12"></path><path d="M148 56 C156 47 161 41 158 31" stroke="#F3EADB" stroke-width="8" stroke-linecap="round"></path><path d="M57 50 C80 58 124 100 152 158 C126 138 82 106 44 70 C41 59 47 49 57 50 Z" fill="#C4321C"></path><path d="M51 58 C43 49 39 42 43 32" stroke="#F3EADB" stroke-width="8" stroke-linecap="round"></path></svg>'''
 
@@ -146,9 +154,16 @@ h1 span{{color:#E5492E}}
 .hero p.lead{{margin:0 0 28px;font-size:19px;max-width:560px}}
 .hero .acts{{display:flex;flex-wrap:wrap;gap:12px}}
 .hero img{{width:100%;height:auto;border-radius:8px;display:block}}
-.chips{{display:flex;flex-wrap:wrap;gap:8px;max-width:1200px;margin:0 auto;padding:28px 32px 0}}
-.chips a{{font-size:15px;font-weight:500;text-decoration:none;border:1px solid #C9B595;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}}
-.chips a:hover{{border-color:#C4321C;color:#C4321C}}
+.indice{{max-width:1200px;margin:0 auto;padding:64px 32px 0;scroll-margin-top:8px}}
+.indice h2{{margin:8px 0 24px;font:900 clamp(28px,3.6vw,42px)/1.08 'Fraunces',Georgia,serif}}
+.indice ul{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.indice a{{display:block;text-decoration:none;border-radius:10px}}
+.indice img{{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;margin-bottom:12px;transition:transform .25s ease}}
+.indice a:hover img{{transform:translateY(-4px)}}
+.k-tag{{display:block;font:700 13px/1.3 'Courier Prime','Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#C4321C}}
+.k-t{{display:block;margin:4px 0 2px;font:900 24px/1.15 'Fraunces',Georgia,serif}}
+.indice a:hover .k-t{{color:#C4321C}}
+.k-m{{display:block;font-size:15px;color:#6E5A45}}
 .reglas{{max-width:1200px;margin:0 auto;padding:48px 32px 8px}}
 .reglas h2{{margin:8px 0 24px;font:900 clamp(26px,3.4vw,38px)/1.1 'Fraunces',Georgia,serif;max-width:760px}}
 .reglas .g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}}
@@ -157,29 +172,42 @@ h1 span{{color:#E5492E}}
 .reglas h3{{margin:0 0 6px;font:900 24px/1.2 'Fraunces',Georgia,serif}}
 .reglas p{{margin:0}}
 .parte{{max-width:1200px;margin:0 auto;padding:72px 32px 0}}
-.parte>h2{{margin:8px 0 6px;font:900 clamp(32px,4.4vw,52px)/1.04 'Fraunces',Georgia,serif}}
-.parte>p.sub{{margin:0 0 8px;font-size:19px;max-width:680px}}
-.parte>p.sub a{{font-weight:700}}
+.p-head{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding-bottom:16px}}
+.p-head img{{width:100%;height:auto;border-radius:8px;display:block}}
+.p-head h2{{margin:8px 0 10px;font:900 clamp(32px,4.4vw,52px)/1.04 'Fraunces',Georgia,serif}}
+.p-head p.sub{{margin:0;font-size:19px;max-width:520px}}
+.p-head p.sub a{{font-weight:700}}
 .rec{{display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px;align-items:start;padding:48px 0;border-bottom:1px solid #DCC9AE;scroll-margin-top:16px}}
 .rec img{{width:100%;height:auto;border-radius:8px;display:block;position:sticky;top:24px}}
 .rec h3{{margin:8px 0 10px;font:900 clamp(30px,3.6vw,44px)/1.05 'Fraunces',Georgia,serif}}
 .rec .intro{{margin:0 0 10px;font-size:19px}}
 .rec .meta{{margin:0 0 20px;font:700 15px 'Courier Prime','Courier New',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6E5A45}}
-.truco{{background:#1A1412;color:#F3EADB;border-radius:8px;padding:18px 22px;margin:0 0 24px}}
-.truco .tag{{color:#D9A25A}}.truco p{{margin:4px 0 0}}
+.truco{{background:#EFDCC0;border-left:4px solid #D9A25A;border-radius:0 8px 8px 0;padding:14px 20px;margin:0 0 8px}}
+.truco .tag{{color:#9A6420}}.truco p{{margin:4px 0 0}}
+.cols{{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}}
+.back{{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:20px;font-size:15px;font-weight:700;color:#6E5A45;text-decoration:none}}
+.back:hover{{color:#C4321C}}
 .rec h4{{margin:24px 0 8px;font:700 15px 'Courier Prime','Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#C4321C}}
 .rec ul,.rec ol{{margin:0;padding-left:1.3em}}
 .rec li{{margin:6px 0}}
 .rec li::marker{{color:#C4321C;font-weight:700}}
 .pdf{{max-width:1200px;margin:0 auto;padding:72px 32px}}
-.pdf div{{background:#0A0808;color:#F3EADB;border-radius:12px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}}
+.pdf-box{{background:#0A0808;color:#F3EADB;border-radius:12px;padding:40px 48px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:48px;align-items:center}}
+.pdf-box img{{width:100%;height:auto;border-radius:6px;display:block;box-shadow:0 12px 32px rgba(0,0,0,.45);transform:rotate(-2deg)}}
+.pdf-box .tag{{color:#D9A25A;margin-bottom:8px}}
+.pdf-box .acts{{margin-top:24px}}
 .pdf h2{{margin:0 0 6px;font:900 clamp(26px,3.2vw,36px)/1.1 'Fraunces',Georgia,serif}}
-.pdf p{{margin:0;max-width:560px}}
+.pdf-box p{{margin:0;max-width:560px}}
 .pdf .acts{{display:flex;flex-wrap:wrap;gap:12px}}
 footer{{max-width:1200px;margin:0 auto;padding:0 32px 52px;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;font-size:15px;color:#6E5A45}}
 footer a{{color:#1A1412;font-weight:700}}
 a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
-@media (max-width:820px){{.hero{{grid-template-columns:1fr;gap:32px;padding:32px 20px 56px}}.hero img{{max-width:420px}}.rec{{grid-template-columns:1fr;gap:20px}}.rec img{{position:static;max-width:420px}}.bar,.chips,.reglas,.parte,.pdf,footer{{padding-left:20px;padding-right:20px}}.pdf div{{padding:28px}}}}
+@media (max-width:1000px){{.cols{{grid-template-columns:1fr;gap:0}}}}
+@media (max-width:820px){{.hero{{grid-template-columns:1fr;gap:32px;padding:32px 20px 56px}}.hero img{{max-width:420px}}.rec{{grid-template-columns:1fr;gap:20px}}.rec img{{position:static;max-width:420px}}.bar,.indice,.reglas,.parte,.pdf,footer{{padding-left:20px;padding-right:20px}}
+.bar{{flex-wrap:nowrap;padding-top:16px;padding-bottom:16px}}.brand{{font-size:20px;gap:10px}}.brand svg{{width:32px!important;height:32px!important}}.bar .btn{{min-height:44px;padding:0 16px;font-size:15px}}
+.indice{{padding-right:0}}.indice ul{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 20px 8px 0;scrollbar-width:none}}.indice ul::-webkit-scrollbar{{display:none}}.indice li{{flex:0 0 62%;scroll-snap-align:start}}
+.p-head{{grid-template-columns:1fr;gap:24px}}.pdf-box{{grid-template-columns:1fr;padding:28px;gap:28px}}.pdf-box img{{max-width:150px}}}}
+@media (prefers-reduced-motion:reduce){{.indice img{{transition:none}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
 </style>
 </head>
@@ -194,13 +222,17 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 <nav aria-label="Ruta"><p class="tag"><a href="/" style="text-decoration:none">Merkén &amp; Paprika</a> · Recetario</p></nav>
 <h1>Seis recetas para <span>la misma cocina.</span></h1>
 <p class="lead">Tres con merkén del sur de Chile y tres con paprika de la llanura húngara. Pebre, papas al horno, provoleta, gulyás, pollo a la paprika y körözött, con un truco en cada una.</p>
-<div class="acts"><a class="btn red" href="#merken">Ver las recetas</a><a class="btn" href="../recetario-merken-y-paprika.pdf" target="_blank" rel="noopener">Descargar PDF<span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a></div>
+<div class="acts"><a class="btn red" href="#indice">Ver las recetas</a><a class="btn" href="../recetario-merken-y-paprika.pdf" target="_blank" rel="noopener">Descargar PDF<span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a></div>
 </div>
 <img src="../img/ilus-misma-cocina.webp" width="760" height="944" alt="Ilustración: dos manos espolvorean merkén chileno y paprika húngara en la misma sartén de hierro" onerror="this.remove()">
 </div>
 </div>
 
-<nav class="chips" aria-label="Recetas">{chips}</nav>
+<nav class="indice" id="indice" aria-labelledby="h-indice">
+<p class="tag">Índice</p>
+<h2 id="h-indice">Elegí por dónde empezar</h2>
+<ul>{cards}</ul>
+</nav>
 
 <section class="reglas" aria-labelledby="reglas">
 <p class="tag">Antes de empezar</p>
@@ -213,23 +245,29 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 </section>
 
 <section class="parte" id="merken" aria-labelledby="h-merken">
+<header class="p-head"><div>
 <p class="tag">Parte 1 · Del sur de Chile</p>
 <h2 id="h-merken">Recetas con merkén</h2>
 <p class="sub">Ahumado a leña, tibio y con picor amable: el merkén es el condimento mapuche de La Araucanía. <a href="/#origen">Conocé su origen</a>.</p>
+</div><img src="../img/origen-merken.webp" width="1050" height="700" loading="lazy" alt="Ilustración: volcán nevado de La Araucanía y ajíes cacho de cabra secándose al sol"></header>
 {grupo("merken")}
 </section>
 
 <section class="parte" id="paprika" aria-labelledby="h-paprika">
+<header class="p-head"><div>
 <p class="tag">Parte 2 · De la llanura húngara</p>
 <h2 id="h-paprika">Recetas con paprika</h2>
 <p class="sub">Dulce, frutada y de color profundo. En Hungría, de Szeged a Kalocsa, no es un toque: es la base del plato. <a href="/#origen">Conocé su origen</a>.</p>
+</div><img src="../img/origen-paprika.webp" width="1050" height="700" loading="lazy" alt="Ilustración: casa de campo húngara con ristras de paprika, pozo de balancín y campos rojos al atardecer"></header>
 {grupo("paprika")}
 </section>
 
 <section class="pdf" aria-labelledby="h-pdf">
-<div>
-<div><h2 id="h-pdf">El recetario ilustrado, en PDF</h2><p>Las seis recetas con sus ilustraciones, para tener en el celular mientras cocinás.</p></div>
+<div class="pdf-box">
+<img src="../img/recetario-portada.webp" width="400" height="738" loading="lazy" alt="Portada del recetario en PDF: dos manos espolvorean merkén y paprika en una sartén">
+<div><p class="tag">Para el celular</p><h2 id="h-pdf">El recetario ilustrado, en PDF</h2><p>Las seis recetas con sus ilustraciones, en formato vertical para tener a mano mientras cocinás. 12 páginas · 4,6 MB.</p>
 <div class="acts"><a class="btn" href="../recetario-merken-y-paprika.pdf" target="_blank" rel="noopener">Descargar PDF<span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a><a class="btn red" href="/#email">Quiero la primera tanda</a></div>
+</div>
 </div>
 </section>
 

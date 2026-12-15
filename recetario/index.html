@@ -44,9 +44,16 @@ h1 span{color:#E5492E}
 .hero p.lead{margin:0 0 28px;font-size:19px;max-width:560px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px}
 .hero img{width:100%;height:auto;border-radius:8px;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1200px;margin:0 auto;padding:28px 32px 0}
-.chips a{font-size:15px;font-weight:500;text-decoration:none;border:1px solid #C9B595;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
-.chips a:hover{border-color:#C4321C;color:#C4321C}
+.indice{max-width:1200px;margin:0 auto;padding:64px 32px 0;scroll-margin-top:8px}
+.indice h2{margin:8px 0 24px;font:900 clamp(28px,3.6vw,42px)/1.08 'Fraunces',Georgia,serif}
+.indice ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.indice a{display:block;text-decoration:none;border-radius:10px}
+.indice img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;margin-bottom:12px;transition:transform .25s ease}
+.indice a:hover img{transform:translateY(-4px)}
+.k-tag{display:block;font:700 13px/1.3 'Courier Prime','Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#C4321C}
+.k-t{display:block;margin:4px 0 2px;font:900 24px/1.15 'Fraunces',Georgia,serif}
+.indice a:hover .k-t{color:#C4321C}
+.k-m{display:block;font-size:15px;color:#6E5A45}
 .reglas{max-width:1200px;margin:0 auto;padding:48px 32px 8px}
 .reglas h2{margin:8px 0 24px;font:900 clamp(26px,3.4vw,38px)/1.1 'Fraunces',Georgia,serif;max-width:760px}
 .reglas .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
@@ -55,29 +62,42 @@ h1 span{color:#E5492E}
 .reglas h3{margin:0 0 6px;font:900 24px/1.2 'Fraunces',Georgia,serif}
 .reglas p{margin:0}
 .parte{max-width:1200px;margin:0 auto;padding:72px 32px 0}
-.parte>h2{margin:8px 0 6px;font:900 clamp(32px,4.4vw,52px)/1.04 'Fraunces',Georgia,serif}
-.parte>p.sub{margin:0 0 8px;font-size:19px;max-width:680px}
-.parte>p.sub a{font-weight:700}
+.p-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding-bottom:16px}
+.p-head img{width:100%;height:auto;border-radius:8px;display:block}
+.p-head h2{margin:8px 0 10px;font:900 clamp(32px,4.4vw,52px)/1.04 'Fraunces',Georgia,serif}
+.p-head p.sub{margin:0;font-size:19px;max-width:520px}
+.p-head p.sub a{font-weight:700}
 .rec{display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px;align-items:start;padding:48px 0;border-bottom:1px solid #DCC9AE;scroll-margin-top:16px}
 .rec img{width:100%;height:auto;border-radius:8px;display:block;position:sticky;top:24px}
 .rec h3{margin:8px 0 10px;font:900 clamp(30px,3.6vw,44px)/1.05 'Fraunces',Georgia,serif}
 .rec .intro{margin:0 0 10px;font-size:19px}
 .rec .meta{margin:0 0 20px;font:700 15px 'Courier Prime','Courier New',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6E5A45}
-.truco{background:#1A1412;color:#F3EADB;border-radius:8px;padding:18px 22px;margin:0 0 24px}
-.truco .tag{color:#D9A25A}.truco p{margin:4px 0 0}
+.truco{background:#EFDCC0;border-left:4px solid #D9A25A;border-radius:0 8px 8px 0;padding:14px 20px;margin:0 0 8px}
+.truco .tag{color:#9A6420}.truco p{margin:4px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:20px;font-size:15px;font-weight:700;color:#6E5A45;text-decoration:none}
+.back:hover{color:#C4321C}
 .rec h4{margin:24px 0 8px;font:700 15px 'Courier Prime','Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#C4321C}
 .rec ul,.rec ol{margin:0;padding-left:1.3em}
 .rec li{margin:6px 0}
 .rec li::marker{color:#C4321C;font-weight:700}
 .pdf{max-width:1200px;margin:0 auto;padding:72px 32px}
-.pdf div{background:#0A0808;color:#F3EADB;border-radius:12px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.pdf-box{background:#0A0808;color:#F3EADB;border-radius:12px;padding:40px 48px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:48px;align-items:center}
+.pdf-box img{width:100%;height:auto;border-radius:6px;display:block;box-shadow:0 12px 32px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.pdf-box .tag{color:#D9A25A;margin-bottom:8px}
+.pdf-box .acts{margin-top:24px}
 .pdf h2{margin:0 0 6px;font:900 clamp(26px,3.2vw,36px)/1.1 'Fraunces',Georgia,serif}
-.pdf p{margin:0;max-width:560px}
+.pdf-box p{margin:0;max-width:560px}
 .pdf .acts{display:flex;flex-wrap:wrap;gap:12px}
 footer{max-width:1200px;margin:0 auto;padding:0 32px 52px;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;font-size:15px;color:#6E5A45}
 footer a{color:#1A1412;font-weight:700}
 a:focus-visible{outline:3px solid #D9A25A;outline-offset:3px}
-@media (max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding:32px 20px 56px}.hero img{max-width:420px}.rec{grid-template-columns:1fr;gap:20px}.rec img{position:static;max-width:420px}.bar,.chips,.reglas,.parte,.pdf,footer{padding-left:20px;padding-right:20px}.pdf div{padding:28px}}
+@media (max-width:1000px){.cols{grid-template-columns:1fr;gap:0}}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding:32px 20px 56px}.hero img{max-width:420px}.rec{grid-template-columns:1fr;gap:20px}.rec img{position:static;max-width:420px}.bar,.indice,.reglas,.parte,.pdf,footer{padding-left:20px;padding-right:20px}
+.bar{flex-wrap:nowrap;padding-top:16px;padding-bottom:16px}.brand{font-size:20px;gap:10px}.brand svg{width:32px!important;height:32px!important}.bar .btn{min-height:44px;padding:0 16px;font-size:15px}
+.indice{padding-right:0}.indice ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 20px 8px 0;scrollbar-width:none}.indice ul::-webkit-scrollbar{display:none}.indice li{flex:0 0 62%;scroll-snap-align:start}
+.p-head{grid-template-columns:1fr;gap:24px}.pdf-box{grid-template-columns:1fr;padding:28px;gap:28px}.pdf-box img{max-width:150px}}
+@media (prefers-reduced-motion:reduce){.indice img{transition:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -92,13 +112,17 @@ a:focus-visible{outline:3px solid #D9A25A;outline-offset:3px}
 <nav aria-label="Ruta"><p class="tag"><a href="/" style="text-decoration:none">Merkén &amp; Paprika</a> · Recetario</p></nav>
 <h1>Seis recetas para <span>la misma cocina.</span></h1>
 <p class="lead">Tres con merkén del sur de Chile y tres con paprika de la llanura húngara. Pebre, papas al horno, provoleta, gulyás, pollo a la paprika y körözött, con un truco en cada una.</p>
-<div class="acts"><a class="btn red" href="#merken">Ver las recetas</a><a class="btn" href="../recetario-merken-y-paprika.pdf" target="_blank" rel="noopener">Descargar PDF<span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a></div>
+<div class="acts"><a class="btn red" href="#indice">Ver las recetas</a><a class="btn" href="../recetario-merken-y-paprika.pdf" target="_blank" rel="noopener">Descargar PDF<span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a></div>
 </div>
 <img src="../img/ilus-misma-cocina.webp" width="760" height="944" alt="Ilustración: dos manos espolvorean merkén chileno y paprika húngara en la misma sartén de hierro" onerror="this.remove()">
 </div>
 </div>
 
-<nav class="chips" aria-label="Recetas"><a href="#pebre">Pebre con merkén</a><a href="#papas-al-horno">Papas al horno con merkén</a><a href="#provoleta">Provoleta con merkén</a><a href="#gulyas">Gulyás</a><a href="#pollo-a-la-paprika">Pollo a la paprika</a><a href="#korozott">Körözött</a></nav>
+<nav class="indice" id="indice" aria-labelledby="h-indice">
+<p class="tag">Índice</p>
+<h2 id="h-indice">Elegí por dónde empezar</h2>
+<ul><li><a href="#pebre"><img src="../img/recetas/pebre.webp" width="800" height="1000" alt=""><span class="k-tag">Chile · Merkén</span><span class="k-t">Pebre con merkén</span><span class="k-m">15 min + 15 de reposo</span></a></li><li><a href="#papas-al-horno"><img src="../img/recetas/papas.webp" width="800" height="1000" alt=""><span class="k-tag">Chile · Merkén</span><span class="k-t">Papas al horno con merkén</span><span class="k-m">50 min</span></a></li><li><a href="#provoleta"><img src="../img/recetas/provoleta.webp" width="800" height="1000" alt=""><span class="k-tag">Chile · Merkén</span><span class="k-t">Provoleta con merkén</span><span class="k-m">15 min</span></a></li><li><a href="#gulyas"><img src="../img/recetas/gulyas.webp" width="800" height="1000" alt=""><span class="k-tag">Hungría · Paprika</span><span class="k-t">Gulyás</span><span class="k-m">2 h</span></a></li><li><a href="#pollo-a-la-paprika"><img src="../img/recetas/pollo.webp" width="800" height="1000" alt=""><span class="k-tag">Hungría · Paprika</span><span class="k-t">Pollo a la paprika</span><span class="k-m">1 h</span></a></li><li><a href="#korozott"><img src="../img/recetas/korozott.webp" width="800" height="1000" alt=""><span class="k-tag">Hungría · Paprika</span><span class="k-t">Körözött</span><span class="k-m">10 min + 1 h de heladera</span></a></li></ul>
+</nav>
 
 <section class="reglas" aria-labelledby="reglas">
 <p class="tag">Antes de empezar</p>
@@ -111,9 +135,11 @@ a:focus-visible{outline:3px solid #D9A25A;outline-offset:3px}
 </section>
 
 <section class="parte" id="merken" aria-labelledby="h-merken">
+<header class="p-head"><div>
 <p class="tag">Parte 1 · Del sur de Chile</p>
 <h2 id="h-merken">Recetas con merkén</h2>
 <p class="sub">Ahumado a leña, tibio y con picor amable: el merkén es el condimento mapuche de La Araucanía. <a href="/#origen">Conocé su origen</a>.</p>
+</div><img src="../img/origen-merken.webp" width="1050" height="700" loading="lazy" alt="Ilustración: volcán nevado de La Araucanía y ajíes cacho de cabra secándose al sol"></header>
 <article class="rec" id="pebre">
 <img src="../img/recetas/pebre.webp" width="800" height="1000" loading="lazy" alt="Ilustración: una mano moja marraqueta en un cuenco de greda con pebre con merkén, con la cordillera de los Andes al fondo">
 <div class="rec-txt">
@@ -122,10 +148,13 @@ a:focus-visible{outline:3px solid #D9A25A;outline-offset:3px}
 <p class="intro">La salsa fresca de la mesa chilena, con el ahumado del sur. Va con pan amasado, choclo, empanadas o cualquier carne a la parrilla.</p>
 <p class="meta">15 min + 15 de reposo · 4 porciones</p>
 <div class="truco"><p class="tag">El truco</p><p>Escurrí los tomates antes de mezclar: el pebre queda firme y no se agua en el plato.</p></div>
-<h4>Ingredientes</h4>
-<ul><li>3 tomates perita</li><li>1 cebolla blanca chica</li><li>1 atado chico de cilantro</li><li>1 diente de ajo</li><li>1 cdita de merkén</li><li>3 cdas de aceite de oliva</li><li>1 cda de jugo de limón o vinagre</li><li>Sal, a gusto</li></ul>
-<h4>Preparación</h4>
-<ol><li>Cortá los tomates en cubos chicos, sin semillas.</li><li>Picá la cebolla bien fina y enjuagala en agua fría: pierde el picor fuerte.</li><li>Picá el cilantro y el ajo, y mezclá todo en un bol.</li><li>Sumá el merkén, el aceite y el limón. Probá antes de salar: el merkén ya trae sal.</li><li>Dejalo reposar 15 minutos para que se junten los sabores.</li></ol>
+<div class="cols">
+<div><h4>Ingredientes</h4>
+<ul><li>3 tomates perita</li><li>1 cebolla blanca chica</li><li>1 atado chico de cilantro</li><li>1 diente de ajo</li><li>1 cdita de merkén</li><li>3 cdas de aceite de oliva</li><li>1 cda de jugo de limón o vinagre</li><li>Sal, a gusto</li></ul></div>
+<div><h4>Preparación</h4>
+<ol><li>Cortá los tomates en cubos chicos, sin semillas.</li><li>Picá la cebolla bien fina y enjuagala en agua fría: pierde el picor fuerte.</li><li>Picá el cilantro y el ajo, y mezclá todo en un bol.</li><li>Sumá el merkén, el aceite y el limón. Probá antes de salar: el merkén ya trae sal.</li><li>Dejalo reposar 15 minutos para que se junten los sabores.</li></ol></div>
+</div>
+<a class="back" href="#indice"><span aria-hidden="true">↑</span> Volver al índice</a>
 </div>
 </article>
 <article class="rec" id="papas-al-horno">
@@ -136,10 +165,13 @@ a:focus-visible{outline:3px solid #D9A25A;outline-offset:3px}
 <p class="intro">Gajos crocantes por fuera, con el merkén en dos tiempos.</p>
 <p class="meta">50 min · 4 porciones</p>
 <div class="truco"><p class="tag">El truco</p><p>La segunda tanda de merkén, al final, es la que perfuma: el calor del horno apaga una parte del ahumado.</p></div>
-<h4>Ingredientes</h4>
-<ul><li>1 kg de papas</li><li>3 cdas de aceite</li><li>1½ cdita de merkén</li><li>1 cdita de sal gruesa</li><li>Romero, opcional</li></ul>
-<h4>Preparación</h4>
-<ol><li>Prendé el horno a 220 °C.</li><li>Cortá las papas en gajos, con cáscara, y secalas bien con un repasador.</li><li>Mezclá el aceite con 1 cdita de merkén, la sal y el romero, y bañá las papas.</li><li>Horneá en una sola capa 35 a 40 minutos, dándolas vuelta a la mitad.</li><li>Al sacarlas, espolvoreá la ½ cdita de merkén que queda.</li></ol>
+<div class="cols">
+<div><h4>Ingredientes</h4>
+<ul><li>1 kg de papas</li><li>3 cdas de aceite</li><li>1½ cdita de merkén</li><li>1 cdita de sal gruesa</li><li>Romero, opcional</li></ul></div>
+<div><h4>Preparación</h4>
+<ol><li>Prendé el horno a 220 °C.</li><li>Cortá las papas en gajos, con cáscara, y secalas bien con un repasador.</li><li>Mezclá el aceite con 1 cdita de merkén, la sal y el romero, y bañá las papas.</li><li>Horneá en una sola capa 35 a 40 minutos, dándolas vuelta a la mitad.</li><li>Al sacarlas, espolvoreá la ½ cdita de merkén que queda.</li></ol></div>
+</div>
+<a class="back" href="#indice"><span aria-hidden="true">↑</span> Volver al índice</a>
 </div>
 </article>
 <article class="rec" id="provoleta">
@@ -150,18 +182,23 @@ a:focus-visible{outline:3px solid #D9A25A;outline-offset:3px}
 <p class="intro">El clásico de la parrilla porteña, con acento del sur de Chile.</p>
 <p class="meta">15 min · 2 porciones</p>
 <div class="truco"><p class="tag">El truco</p><p>Si la hacés en la parrilla, usá un provoletero o una lata de hierro para que no se escurra.</p></div>
-<h4>Ingredientes</h4>
-<ul><li>1 provoleta de 2 cm de alto</li><li>1 cdita de merkén</li><li>1 cdita de orégano seco</li><li>Aceite de oliva</li><li>Pan, para acompañar</li></ul>
-<h4>Preparación</h4>
-<ol><li>Dejá la provoleta en la heladera hasta el último momento: fría, se derrite menos.</li><li>Calentá bien una plancha, una sartén de hierro o la parrilla.</li><li>Dorala 3 a 4 minutos por lado, hasta que tenga costra.</li><li>Pasala al plato, espolvoreá el merkén y el orégano y terminá con un hilo de aceite.</li></ol>
+<div class="cols">
+<div><h4>Ingredientes</h4>
+<ul><li>1 provoleta de 2 cm de alto</li><li>1 cdita de merkén</li><li>1 cdita de orégano seco</li><li>Aceite de oliva</li><li>Pan, para acompañar</li></ul></div>
+<div><h4>Preparación</h4>
+<ol><li>Dejá la provoleta en la heladera hasta el último momento: fría, se derrite menos.</li><li>Calentá bien una plancha, una sartén de hierro o la parrilla.</li><li>Dorala 3 a 4 minutos por lado, hasta que tenga costra.</li><li>Pasala al plato, espolvoreá el merkén y el orégano y terminá con un hilo de aceite.</li></ol></div>
+</div>
+<a class="back" href="#indice"><span aria-hidden="true">↑</span> Volver al índice</a>
 </div>
 </article>
 </section>
 
 <section class="parte" id="paprika" aria-labelledby="h-paprika">
+<header class="p-head"><div>
 <p class="tag">Parte 2 · De la llanura húngara</p>
 <h2 id="h-paprika">Recetas con paprika</h2>
 <p class="sub">Dulce, frutada y de color profundo. En Hungría, de Szeged a Kalocsa, no es un toque: es la base del plato. <a href="/#origen">Conocé su origen</a>.</p>
+</div><img src="../img/origen-paprika.webp" width="1050" height="700" loading="lazy" alt="Ilustración: casa de campo húngara con ristras de paprika, pozo de balancín y campos rojos al atardecer"></header>
 <article class="rec" id="gulyas">
 <img src="../img/recetas/gulyas.webp" width="800" height="1000" loading="lazy" alt="Ilustración: olla de hierro de gulyás colgada de un trípode sobre el fuego en la llanura húngara, con un pozo de balancín y el sol al fondo">
 <div class="rec-txt">
@@ -170,10 +207,13 @@ a:focus-visible{outline:3px solid #D9A25A;outline-offset:3px}
 <p class="intro">La sopa de los pastores húngaros. Más sopa que guiso, y la paprika como base de todo.</p>
 <p class="meta">2 h · 6 porciones</p>
 <div class="truco"><p class="tag">El truco</p><p>El paso 2 es todo el secreto: con fuego fuerte, la paprika se quema y amarga el plato entero.</p></div>
-<h4>Ingredientes</h4>
-<ul><li>800 g de carnaza o roast beef</li><li>2 cebollas</li><li>2 cdas de manteca o grasa</li><li>2 cdas de paprika dulce</li><li>1 cdita de alcaravea (o comino)</li><li>2 dientes de ajo</li><li>1 morrón rojo y 2 tomates</li><li>3 papas y 2 zanahorias</li><li>1,5 l de agua o caldo</li><li>Sal y pimienta, a gusto</li></ul>
-<h4>Preparación</h4>
-<ol><li>Rehogá las cebollas picadas en la manteca hasta que estén doradas.</li><li>Sacá la olla del fuego, sumá la paprika y mezclá 30 segundos.</li><li>Sumá la carne en cubos y un chorrito de agua, y recién ahí volvé al fuego. Así la paprika no se pega ni se quema.</li><li>Agregá el agua, la alcaravea y el ajo, y cociná 1 hora a fuego bajo.</li><li>Sumá el morrón, los tomates, las papas y las zanahorias en cubos y cociná 40 minutos más. Ajustá la sal.</li></ol>
+<div class="cols">
+<div><h4>Ingredientes</h4>
+<ul><li>800 g de carnaza o roast beef</li><li>2 cebollas</li><li>2 cdas de manteca o grasa</li><li>2 cdas de paprika dulce</li><li>1 cdita de alcaravea (o comino)</li><li>2 dientes de ajo</li><li>1 morrón rojo y 2 tomates</li><li>3 papas y 2 zanahorias</li><li>1,5 l de agua o caldo</li><li>Sal y pimienta, a gusto</li></ul></div>
+<div><h4>Preparación</h4>
+<ol><li>Rehogá las cebollas picadas en la manteca hasta que estén doradas.</li><li>Sacá la olla del fuego, sumá la paprika y mezclá 30 segundos.</li><li>Sumá la carne en cubos y un chorrito de agua, y recién ahí volvé al fuego. Así la paprika no se pega ni se quema.</li><li>Agregá el agua, la alcaravea y el ajo, y cociná 1 hora a fuego bajo.</li><li>Sumá el morrón, los tomates, las papas y las zanahorias en cubos y cociná 40 minutos más. Ajustá la sal.</li></ol></div>
+</div>
+<a class="back" href="#indice"><span aria-hidden="true">↑</span> Volver al índice</a>
 </div>
 </article>
 <article class="rec" id="pollo-a-la-paprika">
@@ -184,10 +224,13 @@ a:focus-visible{outline:3px solid #D9A25A;outline-offset:3px}
 <p class="intro">Pollo en salsa cremosa de paprika: el plato de domingo en Hungría.</p>
 <p class="meta">1 h · 4 porciones</p>
 <div class="truco"><p class="tag">El truco</p><p>En Hungría lo sirven con nokedli, unos ñoquis chiquitos. Con fideos cortos o arroz queda igual de bien.</p></div>
-<h4>Ingredientes</h4>
-<ul><li>8 muslos o 1 pollo trozado</li><li>2 cebollas</li><li>2 cdas de aceite</li><li>2 cdas de paprika dulce</li><li>1 morrón y 1 tomate</li><li>300 ml de caldo</li><li>200 g de crema</li><li>1 cda de harina</li><li>1 cda de jugo de limón</li><li>Sal, a gusto</li></ul>
-<h4>Preparación</h4>
-<ol><li>Rehogá las cebollas picadas en el aceite hasta que estén transparentes.</li><li>Fuera del fuego, sumá la paprika y mezclá.</li><li>Agregá el pollo, el morrón y el tomate picados y el caldo. Tapá y cociná 40 minutos.</li><li>Mezclá la crema con la harina y el limón, sumala a la olla y cociná 5 minutos más, sin que hierva.</li></ol>
+<div class="cols">
+<div><h4>Ingredientes</h4>
+<ul><li>8 muslos o 1 pollo trozado</li><li>2 cebollas</li><li>2 cdas de aceite</li><li>2 cdas de paprika dulce</li><li>1 morrón y 1 tomate</li><li>300 ml de caldo</li><li>200 g de crema</li><li>1 cda de harina</li><li>1 cda de jugo de limón</li><li>Sal, a gusto</li></ul></div>
+<div><h4>Preparación</h4>
+<ol><li>Rehogá las cebollas picadas en el aceite hasta que estén transparentes.</li><li>Fuera del fuego, sumá la paprika y mezclá.</li><li>Agregá el pollo, el morrón y el tomate picados y el caldo. Tapá y cociná 40 minutos.</li><li>Mezclá la crema con la harina y el limón, sumala a la olla y cociná 5 minutos más, sin que hierva.</li></ol></div>
+</div>
+<a class="back" href="#indice"><span aria-hidden="true">↑</span> Volver al índice</a>
 </div>
 </article>
 <article class="rec" id="korozott">
@@ -198,18 +241,23 @@ a:focus-visible{outline:3px solid #D9A25A;outline-offset:3px}
 <p class="intro">El untable de queso y paprika que no falta en una picada húngara.</p>
 <p class="meta">10 min + 1 h de heladera · 6 porciones</p>
 <div class="truco"><p class="tag">El truco</p><p>Para una versión con picor, cambiá la mitad de la paprika dulce por picante.</p></div>
-<h4>Ingredientes</h4>
-<ul><li>250 g de ricota bien escurrida (en Hungría se hace con túró)</li><li>100 g de manteca blanda</li><li>1 cda de paprika dulce</li><li>2 cebollas de verdeo</li><li>Sal, a gusto</li><li>Alcaravea o comino, opcional</li></ul>
-<h4>Preparación</h4>
-<ol><li>Pisá la ricota con la manteca hasta que quede lisa.</li><li>Sumá la paprika, el verdeo bien picado y la sal.</li><li>Si te gusta, agregá una pizca de alcaravea o comino.</li><li>Llevá a la heladera 1 hora y serví con pan negro y rabanitos.</li></ol>
+<div class="cols">
+<div><h4>Ingredientes</h4>
+<ul><li>250 g de ricota bien escurrida (en Hungría se hace con túró)</li><li>100 g de manteca blanda</li><li>1 cda de paprika dulce</li><li>2 cebollas de verdeo</li><li>Sal, a gusto</li><li>Alcaravea o comino, opcional</li></ul></div>
+<div><h4>Preparación</h4>
+<ol><li>Pisá la ricota con la manteca hasta que quede lisa.</li><li>Sumá la paprika, el verdeo bien picado y la sal.</li><li>Si te gusta, agregá una pizca de alcaravea o comino.</li><li>Llevá a la heladera 1 hora y serví con pan negro y rabanitos.</li></ol></div>
+</div>
+<a class="back" href="#indice"><span aria-hidden="true">↑</span> Volver al índice</a>
 </div>
 </article>
 </section>
 
 <section class="pdf" aria-labelledby="h-pdf">
-<div>
-<div><h2 id="h-pdf">El recetario ilustrado, en PDF</h2><p>Las seis recetas con sus ilustraciones, para tener en el celular mientras cocinás.</p></div>
+<div class="pdf-box">
+<img src="../img/recetario-portada.webp" width="400" height="738" loading="lazy" alt="Portada del recetario en PDF: dos manos espolvorean merkén y paprika en una sartén">
+<div><p class="tag">Para el celular</p><h2 id="h-pdf">El recetario ilustrado, en PDF</h2><p>Las seis recetas con sus ilustraciones, en formato vertical para tener a mano mientras cocinás. 12 páginas · 4,6 MB.</p>
 <div class="acts"><a class="btn" href="../recetario-merken-y-paprika.pdf" target="_blank" rel="noopener">Descargar PDF<span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a><a class="btn red" href="/#email">Quiero la primera tanda</a></div>
+</div>
 </div>
 </section>
 
