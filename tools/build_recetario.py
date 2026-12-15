@@ -148,6 +148,8 @@ page = f'''<!doctype html>
 <script type="application/ld+json">{schema()}</script>
 <style>
 *{{box-sizing:border-box}}
+html{{scroll-behavior:smooth}}
+.rbar{{display:none}}
 body{{margin:0;background:#F3E7D6;color:#1A1412;font:17px/1.6 'DM Sans',system-ui,sans-serif}}
 a{{color:inherit}}
 .sr{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
@@ -241,7 +243,20 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 .bloque{{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-bottom:24px}}.k-t{{font-size:18px;line-height:1.17}}.k-m{{font-size:14px}}.t-t{{font-size:22px;padding:4px 14px 6px}}.t-tag,.t-s{{padding:0 14px}}.t-s{{font-size:14px}}.pill{{top:8px;left:8px;font-size:11px;padding:7px 10px}}
 .p-head{{grid-template-columns:1fr;gap:24px}}.pdf-box{{grid-template-columns:1fr;padding:28px;gap:28px}}.pdf-box img{{max-width:150px}}}}
 @media (max-width:1000px) and (min-width:821px){{.bloque{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-@media (prefers-reduced-motion:reduce){{.rk-fig img,.rk-fig::after,.pill{{transition:none!important}}.rk:hover .rk-fig img{{transform:none}}}}
+@media (max-width:820px){{
+.rbar{{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;gap:12px;background:#0A0808;color:#F3EADB;padding:12px 16px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .22s ease-out,visibility 0s linear .22s}}
+.rbar.on{{transform:none;visibility:visible;transition:transform .22s ease-out}}
+.rbar img{{width:42px;height:52px;object-fit:cover;border-radius:4px;flex:none;transition:opacity .18s}}
+.rb-txt{{flex:1;min-width:0;transition:opacity .18s}}
+.rbar.fade img,.rbar.fade .rb-txt{{opacity:0}}
+.rb-num{{display:block;font:700 12px/1.3 'Courier Prime','Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#D9A25A}}
+.rb-name{{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:15px;line-height:1.2}}
+.rb-btn{{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #F3EADB;color:#F3EADB}}
+.rb-next{{background:#C4321C;border-color:#C4321C}}
+.rb-btn[hidden]{{display:none}}
+.rb-btn:focus-visible{{outline:3px solid #D9A25A;outline-offset:2px}}
+}}
+@media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}.rbar,.rbar.on,.rbar img,.rb-txt{{transition:none!important}}.rk-fig img,.rk-fig::after,.pill{{transition:none!important}}.rk:hover .rk-fig img{{transform:none}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
 </style>
 </head>
@@ -310,6 +325,12 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 <span>¿Cocinaste alguna? Contanos cómo te salió: <a href="mailto:hola@merkenypaprika.com">hola@merkenypaprika.com</a></span>
 <span>© 2026 <a href="https://manueltorresgere.com/" target="_blank" rel="noopener">Manuel Torres Gere<span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a> · Textos y diseño</span>
 </footer>
+<nav class="rbar" id="rbar" aria-label="Receta actual" aria-hidden="true">
+<img src="" width="800" height="1000" alt="">
+<div class="rb-txt"><span class="rb-num"></span><span class="rb-name"></span></div>
+<a class="rb-btn rb-idx" href="#indice">Índice</a>
+<a class="rb-btn rb-next" href="#">Sigue <span aria-hidden="true">↓</span></a>
+</nav>
 <script>
 (function(){{
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -331,11 +352,10 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
     cards.forEach(function(c){{ c.classList.remove('visto'); c.querySelectorAll('.pill').forEach(function(p){{ p.classList.remove('on'); p.hidden = true; }}); }});
   }}
   function mostrar(p, delay){{ p.hidden = false; setTimeout(function(){{ p.classList.add('on'); }}, reduce ? 0 : delay); }}
-  document.querySelectorAll('.back[data-from]').forEach(function(a){{
-    a.addEventListener('click', function(ev){{
-      var id = a.getAttribute('data-from'), c = card(id);
+  function volver(id, ev){{
+      var c = card(id);
       if (!c) return;
-      ev.preventDefault();
+      if (ev) ev.preventDefault();
       limpiar(); guardar(id);
       var i = cards.indexOf(c), next = cards[i + 1];
       var top = c.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.28;
@@ -348,9 +368,54 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
         setTimeout(function(){{ pv.classList.remove('on'); marcarVista(c); setTimeout(function(){{ pv.hidden = true; }}, reduce ? 0 : 400); }}, 2000);
         c.focus({{preventScroll: true}});
       }});
-    }});
+  }}
+  document.querySelectorAll('.back[data-from]').forEach(function(a){{
+    a.addEventListener('click', function(ev){{ volver(a.getAttribute('data-from'), ev); }});
   }});
   cards.forEach(function(c){{ c.addEventListener('click', limpiar); }});
+
+  // Barra de receta (solo móvil)
+  var bar = document.getElementById('rbar');
+  var mq = window.matchMedia('(max-width: 820px)');
+  var recs = Array.prototype.slice.call(document.querySelectorAll('.rec'));
+  var pdf = document.querySelector('.pdf');
+  var bImg = bar.querySelector('img'), bNum = bar.querySelector('.rb-num'), bName = bar.querySelector('.rb-name');
+  var bIdx = bar.querySelector('.rb-idx'), bNext = bar.querySelector('.rb-next');
+  var actual = null, ticking = false, activa = false;
+  function pintar(r){{
+    var i = recs.indexOf(r), next = recs[i + 1];
+    var c = card(r.id);
+    bImg.src = c.querySelector('img').getAttribute('src');
+    bNum.textContent = 'Receta ' + String(i + 1).padStart(2, '0');
+    bName.textContent = r.querySelector('h3').textContent;
+    if (next) {{ bNext.hidden = false; bNext.href = '#' + next.id; bNext.setAttribute('aria-label', 'Siguiente receta: ' + next.querySelector('h3').textContent); }}
+    else bNext.hidden = true;
+  }}
+  function cambiar(r){{
+    if (r === actual) return;
+    var primera = !actual; actual = r;
+    if (reduce || primera || !bar.classList.contains('on')) {{ pintar(r); return; }}
+    bar.classList.add('fade');
+    setTimeout(function(){{ pintar(r); bar.classList.remove('fade'); }}, 180);
+  }}
+  function revisar(){{
+    ticking = false;
+    if (!mq.matches) {{ bar.classList.remove('on'); return; }}
+    var mid = window.innerHeight / 2, cur = null;
+    recs.forEach(function(r){{ if (r.getBoundingClientRect().top < mid) cur = r; }});
+    var antesPdf = pdf.getBoundingClientRect().top > window.innerHeight * 0.85;
+    if (!cur || !antesPdf) activa = false;
+    else if (!activa && cur.querySelector('h3').getBoundingClientRect().bottom < 0) activa = true;
+    var ver = activa;
+    if (cur) cambiar(cur);
+    bar.classList.toggle('on', ver);
+    bar.setAttribute('aria-hidden', ver ? 'false' : 'true');
+  }}
+  function pedir(){{ if (!ticking) {{ ticking = true; requestAnimationFrame(revisar); }} }}
+  window.addEventListener('scroll', pedir, {{passive: true}});
+  window.addEventListener('resize', pedir);
+  bIdx.addEventListener('click', function(ev){{ if (actual) volver(actual.id, ev); }});
+  revisar();
 }})();
 </script>
 </body>
