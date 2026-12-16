@@ -287,6 +287,33 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 }}
 @media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}.rbar,.rbar.on,.rbar>img,.rb-txt{{transition:none!important}}.rk-fig img,.rk-fig::after,.pill{{transition:none!important}}.rk:hover .rk-fig img{{transform:none}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
+/* Modo cocina (solo móvil) */
+.rb-cocina,.desmarcar{{display:none}}
+@media (max-width:820px){{
+.rbar{{gap:8px}}
+.rb-btn{{padding:0 12px}}
+.rb-cocina{{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:52px;min-height:44px;padding:2px 6px;border-radius:8px;border:2px solid #D9A25A;background:transparent;color:#D9A25A;font:700 11px/1 'DM Sans',system-ui,sans-serif;cursor:pointer}}
+.rb-cocina[aria-pressed="true"]{{background:#D9A25A;color:#1A1412}}
+.rb-cocina:focus-visible{{outline:3px solid #F3EADB;outline-offset:2px}}
+.rb-aviso{{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:21;margin:0;padding:12px 16px;border-radius:8px;background:#1A1412;color:#F3EADB;font-size:15px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.3)}}
+body.cocina .rec ol li{{font-size:20px;line-height:1.5}}
+body.cocina .rec ul{{list-style:none;padding-left:0}}
+body.cocina .rec li{{margin:2px 0}}
+.ck{{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:8px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}}
+.ck input{{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:#C4321C;cursor:pointer}}
+body.cocina .rec ol .ck input{{margin-top:4px}}
+.ck input:focus-visible{{outline:3px solid #D9A25A;outline-offset:2px}}
+.rec li.hecho{{color:#6E5A45;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#C4321C;transition:color .2s}}
+.ing-det summary{{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;margin:16px 0 0;font:700 15px 'Courier Prime','Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:#C4321C;cursor:pointer}}
+.ing-det summary::-webkit-details-marker{{display:none}}
+.ing-det summary::after{{content:"▾";font-size:18px;transition:transform .2s}}
+.ing-det:not([open]) summary::after{{transform:rotate(-90deg)}}
+.ing-det summary:focus-visible{{outline:3px solid #D9A25A;outline-offset:2px}}
+.desmarcar{{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0;border:0;background:none;font:700 15px 'DM Sans',system-ui,sans-serif;color:#C4321C;text-decoration:underline;cursor:pointer}}
+.desmarcar:focus-visible{{outline:3px solid #D9A25A;outline-offset:2px}}
+.desmarcar[hidden]{{display:none}}
+}}
+@media (max-width:400px){{.rb-num{{display:none}}}}
 </style>
 </head>
 <body>
@@ -357,9 +384,11 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 <nav class="rbar" id="rbar" aria-label="Receta actual" aria-hidden="true">
 <img src="" width="800" height="1000" alt="">
 <div class="rb-txt"><span class="rb-num"></span><span class="rb-name"></span></div>
+<button type="button" class="rb-cocina" aria-pressed="false" aria-label="Modo cocina"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h2M20 11h2"/><path d="M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></svg><span>Cocina</span></button>
 <a class="rb-btn rb-idx" href="#indice">Índice</a>
 <a class="rb-btn rb-next" href="#"><img class="rb-next-img" src="" width="800" height="1000" alt=""><span aria-hidden="true">↓</span></a>
 </nav>
+<p class="rb-aviso" role="status" hidden></p>
 <script>
 (function(){{
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -434,7 +463,7 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
     recs.forEach(function(r){{ if (r.getBoundingClientRect().top < mid) cur = r; }});
     var antesPdf = pdf.getBoundingClientRect().top > window.innerHeight * 0.85;
     if (!cur || !antesPdf) activa = false;
-    else if (!activa && cur.querySelector('h3').getBoundingClientRect().bottom < 0) activa = true;
+    else if (!activa && (document.body.classList.contains('cocina') || cur.querySelector('h3').getBoundingClientRect().bottom < 0)) activa = true;
     var ver = activa;
     if (cur) cambiar(cur);
     bar.classList.toggle('on', ver);
@@ -445,6 +474,87 @@ a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
   window.addEventListener('resize', pedir);
   bIdx.addEventListener('click', function(ev){{ if (actual) volver(actual.id, ev); }});
   revisar();
+
+  // Modo cocina (solo móvil): pantalla encendida, pasos grandes, ingredientes y pasos para tachar
+  var bCocina = bar.querySelector('.rb-cocina'), aviso = document.querySelector('.rb-aviso');
+  var cocina = false, lock = null, tAviso;
+  function clave(r){{ return 'mp-cocina-' + r.id; }}
+  function items(r){{ return Array.prototype.slice.call(r.querySelectorAll('.cols li')); }}
+  function idItem(r, li){{ var ol = li.parentNode.tagName === 'OL'; return (ol ? 'p' : 'i') + Array.prototype.indexOf.call(li.parentNode.children, li); }}
+  function leer(r){{ try {{ return JSON.parse(localStorage.getItem(clave(r)) || '[]'); }} catch(e) {{ return []; }} }}
+  function escribir(r){{
+    var h = items(r).filter(function(li){{ return li.classList.contains('hecho'); }}).map(function(li){{ return idItem(r, li); }});
+    try {{ if (h.length) localStorage.setItem(clave(r), JSON.stringify(h)); else localStorage.removeItem(clave(r)); }} catch(e) {{}}
+    botonDesmarcar(r, h.length > 0);
+  }}
+  function botonDesmarcar(r, ver){{
+    var b = r.querySelector('.desmarcar');
+    if (!b && ver) {{
+      b = document.createElement('button'); b.type = 'button'; b.className = 'desmarcar'; b.textContent = 'Desmarcar todo';
+      b.addEventListener('click', function(){{
+        items(r).forEach(function(li){{ li.classList.remove('hecho'); var i = li.querySelector('input'); if (i) i.checked = false; }});
+        escribir(r);
+        var p = r.querySelector('.cols'); p.setAttribute('tabindex', '-1'); p.focus({{preventScroll: true}});
+      }});
+      r.querySelector('.cols').after(b);
+    }}
+    if (b) b.hidden = !ver;
+  }}
+  recs.forEach(function(r){{
+    var h = leer(r);
+    items(r).forEach(function(li){{ if (h.indexOf(idItem(r, li)) >= 0) li.classList.add('hecho'); }});
+    if (h.length) botonDesmarcar(r, true);
+  }});
+  function armar(r){{
+    items(r).forEach(function(li){{
+      if (li.querySelector('.ck')) return;
+      var lab = document.createElement('label'), inp = document.createElement('input'), sp = document.createElement('span');
+      lab.className = 'ck'; inp.type = 'checkbox'; inp.checked = li.classList.contains('hecho');
+      while (li.firstChild) sp.appendChild(li.firstChild);
+      lab.appendChild(inp); lab.appendChild(sp); li.appendChild(lab);
+      inp.addEventListener('change', function(){{ li.classList.toggle('hecho', inp.checked); escribir(r); }});
+    }});
+    var ul = r.querySelector('.cols ul'), h4 = ul && ul.previousElementSibling;
+    if (ul && h4 && h4.tagName === 'H4') {{
+      var d = document.createElement('details'), s = document.createElement('summary');
+      d.className = 'ing-det'; d.open = true; s.textContent = h4.textContent;
+      d.appendChild(s); ul.parentNode.insertBefore(d, ul); d.appendChild(ul); h4.hidden = true;
+    }}
+  }}
+  function desarmar(r){{
+    items(r).forEach(function(li){{
+      var lab = li.querySelector('.ck'); if (!lab) return;
+      var sp = lab.querySelector('span'); while (sp.firstChild) li.appendChild(sp.firstChild); lab.remove();
+    }});
+    var d = r.querySelector('.ing-det');
+    if (d) {{ var ul = d.querySelector('ul'), h4 = d.previousElementSibling; d.parentNode.insertBefore(ul, d); d.remove(); if (h4) h4.hidden = false; }}
+  }}
+  function avisar(t){{
+    aviso.textContent = t; aviso.hidden = false; clearTimeout(tAviso);
+    tAviso = setTimeout(function(){{ aviso.hidden = true; }}, 4000);
+  }}
+  function pedirLock(){{
+    if (!('wakeLock' in navigator)) return Promise.reject(new Error('sin soporte'));
+    return navigator.wakeLock.request('screen').then(function(l){{ lock = l; l.addEventListener('release', function(){{ if (lock === l) lock = null; }}); }});
+  }}
+  function soltarLock(){{ if (lock) {{ var l = lock; lock = null; l.release().catch(function(){{}}); }} }}
+  function entrar(){{
+    cocina = true; document.body.classList.add('cocina'); bCocina.setAttribute('aria-pressed', 'true');
+    recs.forEach(armar);
+    pedirLock().catch(function(){{ avisar('Tu navegador no mantiene la pantalla encendida.'); }});
+    pedir();
+  }}
+  function salir(){{
+    cocina = false; document.body.classList.remove('cocina'); bCocina.setAttribute('aria-pressed', 'false');
+    recs.forEach(desarmar); soltarLock(); aviso.hidden = true; pedir();
+  }}
+  bCocina.addEventListener('click', function(){{ if (cocina) salir(); else entrar(); }});
+  document.addEventListener('visibilitychange', function(){{
+    if (!cocina) return;
+    if (document.visibilityState === 'visible') {{ if (!lock) pedirLock().catch(function(){{}}); }}
+    else soltarLock();
+  }});
+  mq.addEventListener('change', function(){{ if (!mq.matches && cocina) salir(); }});
 }})();
 </script>
 </body>
