@@ -72,6 +72,20 @@ def schema():
         {"@type": "ListItem", "position": 2, "name": "Recetario", "item": URL}]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
+CUR = ' aria-current="true"'
+
+def mini(r):
+    """Navegación de escritorio bajo la ilustración: las seis miniaturas y el enlace a la siguiente."""
+    i = RECETAS.index(r)
+    nxt = RECETAS[i+1] if i+1 < len(RECETAS) else None
+    thumbs = "".join(
+        f'<li><a href="#{o["id"]}" aria-label="{E(o["title"])}"{CUR if o is r else ""}>'
+        f'<img src="../img/recetas/{o["img"]}.webp" width="800" height="1000" loading="lazy" alt=""></a></li>'
+        for o in RECETAS)
+    fin = (f'<a class="sigue-link" href="#{nxt["id"]}">Sigue: {E(nxt["title"])} <span aria-hidden="true">↓</span></a>' if nxt
+           else f'<a class="back" href="#indice" data-from="{r["id"]}"><span aria-hidden="true">↑</span> Volver al índice</a>')
+    return f'<nav class="rec-mini" aria-label="Las seis recetas"><ul>{thumbs}</ul>{fin}</nav>'
+
 def receta(r):
     i = RECETAS.index(r)
     nxt = RECETAS[i+1] if i+1 < len(RECETAS) else None
@@ -79,7 +93,10 @@ def receta(r):
     ing = "".join(f"<li>{E(i)}</li>" for i in r["ing"])
     pasos = "".join(f"<li>{E(p)}</li>" for p in r["pasos"])
     return f'''<article class="rec" id="{r['id']}">
+<div class="rec-fig">
 <img src="../img/recetas/{r['img']}.webp" width="800" height="1000" loading="lazy" alt="{E(r['alt'])}">
+{mini(r)}
+</div>
 <div class="rec-txt">
 <p class="tag">{E(r['tag'])}</p>
 <h3>{E(r['title'])}</h3>
@@ -213,7 +230,16 @@ h1 span{{color:#E5492E}}
 .p-head p.sub{{margin:0;font-size:19px;max-width:520px}}
 .p-head p.sub a{{font-weight:700}}
 .rec{{display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px;align-items:start;padding:48px 0;border-bottom:1px solid #DCC9AE;scroll-margin-top:16px}}
-.rec img{{width:100%;height:auto;border-radius:8px;display:block;position:sticky;top:24px}}
+.rec-fig{{position:sticky;top:24px}}
+.rec-fig>img{{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 290px);border-radius:8px;display:block}}
+.rec-mini{{margin-top:16px}}
+.rec .rec-mini ul{{list-style:none;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,56px);gap:8px}}
+.rec .rec-mini li{{margin:0}}
+.rec-mini li a{{display:block;border-radius:6px}}
+.rec-mini li img{{width:56px;height:70px;object-fit:cover;border-radius:6px;display:block;border:2px solid transparent;transition:border-color .15s}}
+.rec-mini li a:hover img{{border-color:#D9A25A}}
+.rec-mini li a[aria-current] img{{border-color:#C4321C}}
+.rec-mini .back{{margin-top:0}}
 .rec h3{{margin:8px 0 10px;font:900 clamp(30px,3.6vw,44px)/1.05 'Fraunces',Georgia,serif}}
 .rec .intro{{margin:0 0 10px;font-size:19px}}
 .rec .meta{{margin:0 0 20px;font:700 15px 'Courier Prime','Courier New',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6E5A45}}
@@ -238,7 +264,7 @@ footer{{max-width:1200px;margin:0 auto;padding:0 32px 52px;display:flex;flex-wra
 footer a{{color:#1A1412;font-weight:700}}
 a:focus-visible{{outline:3px solid #D9A25A;outline-offset:3px}}
 @media (max-width:1000px){{.cols{{grid-template-columns:1fr;gap:0}}}}
-@media (max-width:820px){{.hero{{grid-template-columns:1fr;gap:32px;padding:32px 20px 56px}}.hero img{{max-width:420px}}.rec{{grid-template-columns:1fr;gap:20px}}.rec img{{position:static;max-width:420px}}.bar,.indice,.reglas,.parte,.pdf,footer{{padding-left:20px;padding-right:20px}}
+@media (max-width:820px){{.hero{{grid-template-columns:1fr;gap:32px;padding:32px 20px 56px}}.hero img{{max-width:420px}}.rec{{grid-template-columns:1fr;gap:20px}}.rec-fig{{position:static}}.rec-fig>img{{width:100%;max-width:420px;max-height:none}}.rec-mini{{display:none}}.bar,.indice,.reglas,.parte,.pdf,footer{{padding-left:20px;padding-right:20px}}
 .bar{{flex-wrap:nowrap;padding-top:16px;padding-bottom:16px}}.brand{{font-size:20px;gap:10px}}.brand svg{{width:32px!important;height:32px!important}}.bar .btn{{min-height:44px;padding:0 16px;font-size:15px}}
 .bloque{{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-bottom:24px}}.k-t{{font-size:18px;line-height:1.17}}.k-m{{font-size:14px}}.t-t{{font-size:22px;padding:4px 14px 6px}}.t-tag,.t-s{{padding:0 14px}}.t-s{{font-size:14px}}.pill{{top:8px;left:8px;font-size:11px;padding:7px 10px}}
 .p-head{{grid-template-columns:1fr;gap:24px}}.pdf-box{{grid-template-columns:1fr;padding:28px;gap:28px}}.pdf-box img{{max-width:150px}}}}
