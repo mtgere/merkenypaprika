@@ -214,6 +214,7 @@ h1 span{{color:#E5492E}}
 .t-s{{display:block;padding:0 16px;font-size:15px;line-height:1.4}}
 .rec-nav{{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:20px}}
 .rec-nav .back{{margin-top:0}}
+@media (min-width:821px){{.rec-nav .sigue-link{{display:none}}}}
 .sigue-link{{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;color:#1A1412}}
 .sigue-link:hover{{color:#C4321C}}
 .reglas{{max-width:1200px;margin:0 auto;padding:48px 32px 8px}}
